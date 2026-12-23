@@ -6,10 +6,10 @@ GameArtKit is a DeepSeek Harness (DSH) Host plugin bundle for a narrow workflow:
 
 GameArtKit ships two layers:
 
-1. **A DSH Host plugin surface.** [`index.js`](../index.js) registers one bundled skill provider named `gameartkit` on `ctx.skills`. Its only skill is `artkit`, marked model- and user-invocable, with its resource base pointing at the packaged [`skill/`](../skill/) directory. [`cordis.patch.yml`](../cordis.patch.yml) inserts that Host row; [`package.json`](../package.json) declares it as a bundle (`dsh.bundle.patch`). There is no Client page, no background service, and no network request.
-2. **A skill plus local scripts.** [`skill/SKILL.md`](../skill/SKILL.md) holds the working method the model follows when `/artkit` runs. The bundled Python tools are [`skill/scripts/artkit.py`](../skill/scripts/artkit.py) for inspection, normalization, validation, and building, and [`skill/scripts/qa_preview.py`](../skill/scripts/qa_preview.py) for the optional deep-mode preview QA report.
+1. **A DSH Host plugin surface.** [`index.js`](../index.js) registers one bundled skill provider named `dsh-gameartkit` on `ctx.skills`. Its only skill is `gameartkit`, marked model- and user-invocable, with its resource base pointing at the packaged [`skill/`](../skill/) directory. [`cordis.patch.yml`](../cordis.patch.yml) inserts that Host row; [`package.json`](../package.json) declares it as a bundle (`dsh.bundle.patch`). There is no Client page, no background service, and no network request.
+2. **A skill plus local scripts.** [`skill/SKILL.md`](../skill/SKILL.md) holds the working method the model follows when `/gameartkit` runs. The bundled Python tools are [`skill/scripts/artkit.py`](../skill/scripts/artkit.py) for inspection, normalization, validation, and building, and [`skill/scripts/qa_preview.py`](../skill/scripts/qa_preview.py) for the optional deep-mode preview QA report.
 
-Installing the plugin makes `/artkit` available inside DeepSeek Harness. It does not install a standalone CLI, an npm runtime dependency, or a browser automation framework. Python 3.10+, Pillow, and numpy must be available to run the bundled scripts; Chrome or Chromium is optional and only used by deep preview QA.
+Installing the plugin makes `/gameartkit` available inside DeepSeek Harness. It does not install a standalone CLI, an npm runtime dependency, or a browser automation framework. Python 3.10+, Pillow, and numpy must be available to run the bundled scripts; Chrome or Chromium is optional and only used by deep preview QA.
 
 ## The pipeline
 

@@ -2,9 +2,9 @@
 
 English | [简体中文](README.zh.md)
 
-**GameArtKit — screenshot + split art → measured spec → in-place implementation for mini-game/Canvas UIs; a DeepSeek Harness plugin exposing `/artkit`.**
+**GameArtKit — screenshot + split art → measured spec → in-place implementation for mini-game/Canvas UIs; a DeepSeek Harness plugin exposing `/gameartkit`.**
 
-GameArtKit is a Host-only plugin bundle for DeepSeek Harness (DSH). It registers a bundled skill, `artkit`, that turns a reference screenshot and the art pieces you supply into a **measured, checkable spec package** — and, when you ask for it, uses that same spec to implement the visuals in an existing project. It is built for mini-game and Canvas interfaces: HUDs, shops, result screens, pause panels, and other overlays where the art must fit real layout and state. It is an installable DSH bundle with packaged scripts and references, not just a prompt file copied into a global skills directory.
+GameArtKit is a Host-only plugin bundle for DeepSeek Harness (DSH). It registers a bundled skill, `gameartkit`, that turns a reference screenshot and the art pieces you supply into a **measured, checkable spec package** — and, when you ask for it, uses that same spec to implement the visuals in an existing project. It is built for mini-game and Canvas interfaces: HUDs, shops, result screens, pause panels, and other overlays where the art must fit real layout and state. It is an installable DSH bundle with packaged scripts and references, not just a prompt file copied into a global skills directory.
 
 It is **not** a general screenshot-to-HTML generator. The preview it builds is a review artifact derived from the spec, not a new game page. GameArtKit does not replace general screenshot-to-code tools or design-token extractors, and it does not train a model. The model in your DSH session handles semantics and design judgement; the deterministic parts — file inspection, alpha normalization, pixel sampling/measurement with Pillow/numpy, validation, building, and pixel diffing — run as local tool calls.
 
@@ -101,22 +101,22 @@ python3 -m pip install pillow numpy
 
 ## Install
 
-> **Publication status:** v0.1.0 is an initial public preview. It is **not yet published on npm** and is not listed in a DSH marketplace. Install it from your local clone or a packed tarball; do not expect `npm install gameartkit` or a marketplace button to work yet.
+> **Publication status:** v0.1.0 is an initial public preview. It is **not yet published on npm** and is not listed in a DSH marketplace. Install it from your local clone or a packed tarball; do not expect `npm install dsh-gameartkit` or a marketplace button to work yet.
 
 You can add GameArtKit to a DSH profile that can already run a session, or create a new web-enabled profile first. **A brand-new profile created only by `dsh plugin` contains just `dsh-base` and cannot serve a web session by itself.**
 
 ### A. Add to an existing usable profile
 
-Clone the repository next to the profile you use (the `gameartkit/` folder lives in the current directory):
+Clone the repository next to the profile you use (the `dsh-gameartkit/` folder lives in the current directory):
 
 ```bash
-git clone https://github.com/haosizheng/gameartkit.git
+git clone https://github.com/haosizheng/dsh-gameartkit.git
 ```
 
-From the directory that contains your cloned `gameartkit/` folder:
+From the directory that contains your cloned `dsh-gameartkit/` folder:
 
 ```bash
-dsh plugin --profile <your-profile> add ./gameartkit
+dsh plugin --profile <your-profile> add ./dsh-gameartkit
 ```
 
 Replace `<your-profile>` with an existing profile you already launch. You can also install the bundle through Plugin Manager in that running profile.
@@ -126,22 +126,22 @@ Replace `<your-profile>` with an existing profile you already launch. You can al
 Initialize a new profile from DSH's shipped `web` template first. `--dump-config` prints the composed configuration and exits, so the profile is created without booting it before the plugin is installed:
 
 ```bash
-dsh --profile artkit-dev --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile artkit-dev add ./gameartkit
-dsh --profile artkit-dev
+dsh --profile gameartkit-dev --from-default-profile web --dump-config > /dev/null
+dsh plugin --profile gameartkit-dev add ./dsh-gameartkit
+dsh --profile gameartkit-dev
 ```
 
-The first command creates a profile with `dsh-base` and `dsh-web-app`; the second installs GameArtKit from the checkout. The third launches the web UI using that profile; `dsh --profile artkit-dev --help` lists options such as `--port` and `--no-open`.
+The first command creates a profile with `dsh-base` and `dsh-web-app`; the second installs GameArtKit from the checkout. The third launches the web UI using that profile; `dsh --profile gameartkit-dev --help` lists options such as `--port` and `--no-open`.
 
 > **`--from-default-profile` replaces the named profile** with a fresh copy of the shipped template. Use it only for a brand-new profile name or when you deliberately want to reset it; never run it against an existing profile whose contents you want to keep.
 
 ### Install from a packed tarball
 
-From the repository root, `npm pack` produces `gameartkit-0.1.0.tgz`. Use that path in place of `./gameartkit` in the `dsh plugin ... add` command above:
+From the repository root, `npm pack` produces `dsh-gameartkit-0.1.0.tgz`. Use that path in place of `./dsh-gameartkit` in the `dsh plugin ... add` command above:
 
 ```bash
 npm pack
-dsh plugin --profile <your-profile> add ./gameartkit-0.1.0.tgz
+dsh plugin --profile <your-profile> add ./dsh-gameartkit-0.1.0.tgz
 ```
 
 For a new profile, still initialize it from the `web` template first, then add the tarball, then launch the profile. Installation is per profile. A bundled copy of the skill lives inside the installed package, so it does not depend on a separately installed user skill.
@@ -151,10 +151,10 @@ For a new profile, still initialize it from the `web` template first, then add t
 Type one of these in a DSH session that has the plugin installed:
 
 ```text
-/artkit 处理 <assets-folder>
-/artkit 处理 <assets-folder> 并实装
-/artkit 实装 <spec-folder>
-/artkit 检查 <spec-folder>
+/gameartkit 处理 <assets-folder>
+/gameartkit 处理 <assets-folder> 并实装
+/gameartkit 实装 <spec-folder>
+/gameartkit 检查 <spec-folder>
 ```
 
 - **`处理`** reads the reference and split art, produces `<assets-folder-name>-spec/` next to the input folder, and reports key findings and open questions. It does not touch project code.
@@ -162,14 +162,14 @@ Type one of these in a DSH session that has the plugin installed:
 - **`实装`** skips measuring and implements from an existing spec package.
 - **`检查`** runs checks and a manual review and reports back without editing code or the spec.
 
-If you omit a path or the target project is unclear, `/artkit` asks instead of guessing.
+If you omit a path or the target project is unclear, `/gameartkit` asks instead of guessing.
 
 For deep preview QA, ask explicitly — for example:
 
 ```text
-/artkit --deep 处理 <assets-folder>
-/artkit --deep 处理 <assets-folder> 并实装
-/artkit 深度处理 <assets-folder>
+/gameartkit --deep 处理 <assets-folder>
+/gameartkit --deep 处理 <assets-folder> 并实装
+/gameartkit 深度处理 <assets-folder>
 ```
 
 `高级深度` is also accepted. Without `--deep` or one of those explicit phrases, the skill stays in standard mode and does not run an automatic render/diff loop.

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "GameArtKit",
-    "description": "提供内置 artkit skill（模型可调用，也可用 /artkit 命令）。它能将游戏/小游戏参考截图与拆分素材整理成带实测规格的可核验 artkit 规格包（spec.json、规范化 assets、标注参考图与预览），并在同一会话中按规格实装到现有项目。默认标准模式；加 --deep 或说「深度处理」可启用由 agent 按证据主导、有上限的预览 QA 循环（最多 3 轮）：渲染并对比预览，只修客观执行问题。需要 Python 3.10+、Pillow 与 numpy；深度 QA 使用本地 Chrome 或 Chromium，或在已有重建图时明确标记降级为 prebuilt-rebuilt；两者都不可用时会报告跳过。它不是自动截图生成 HTML 游戏的工具，也不会自行改动设计判断或 openIssues。无运行时 npm 依赖。",
+    "description": "提供内置 gameartkit skill（模型可调用，也可用 /gameartkit 命令）。它能将游戏/小游戏参考截图与拆分素材整理成带实测规格的可核验 artkit 规格包（spec.json、规范化 assets、标注参考图与预览），并在同一会话中按规格实装到现有项目。默认标准模式；加 --deep 或说「深度处理」可启用由 agent 按证据主导、有上限的预览 QA 循环（最多 3 轮）：渲染并对比预览，只修客观执行问题。需要 Python 3.10+、Pillow 与 numpy；深度 QA 使用本地 Chrome 或 Chromium，或在已有重建图时明确标记降级为 prebuilt-rebuilt；两者都不可用时会报告跳过。它不是自动截图生成 HTML 游戏的工具，也不会自行改动设计判断或 openIssues。无运行时 npm 依赖。",
     "detail": "docs/DETAIL.md"
   }
 }

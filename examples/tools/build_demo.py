@@ -1462,7 +1462,7 @@ def examples_readme(spec, norms, res, check_out, shot_note):
     A("## 如何重生成")
     A("")
     A("```bash")
-    A("cd <gameartkit 仓库根目录>")
+    A("cd <dsh-gameartkit 仓库根目录>")
     A("")
     A("# 全量重建（raw 素材 → 参考图 → spec.json → check → build → Chrome 截图 → README）")
     A("python3 examples/tools/build_demo.py")

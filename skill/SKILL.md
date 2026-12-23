@@ -1,11 +1,11 @@
 ---
-name: artkit
+name: gameartkit
 description: GameArtKit — 把小游戏/Canvas UI 的参考截图与切图素材整理成可核对、可实装的像素规格包，并按规格接入现有项目。
-whenToUse: 用户用 /artkit 处理素材、实装或检查规格包时。
+whenToUse: 用户用 /gameartkit 处理素材、实装或检查规格包时。
 user-invocable: true
 ---
 
-# GameArtKit · /artkit
+# GameArtKit · /gameartkit
 
 把一屏小游戏 / Canvas UI 从「参考截图 + 切图素材」变成可核对、可重建的规格包，再按规格实装到现有项目。**不是通用 screenshot→HTML 生成器**：不凭一张截图重写整页，不重写玩法、数据或交互。原则：**先量后做；素材有来源和证据；冲突不静默改**。
 
@@ -15,10 +15,10 @@ user-invocable: true
 
 | 说法 | 做什么 |
 |---|---|
-| `/artkit 处理 <素材目录>` | 只产出 `<输入名>-spec/` 并汇报；不改产品代码 |
-| `/artkit 处理 <目录> 并实装` | 先出规格包；同一会话继续实装、验证、汇报 |
-| `/artkit 实装 <spec目录>` | 读现成规格包并实装 |
-| `/artkit 检查 <spec目录>` | check + 人工核对 + 报告；不写代码、不改 spec（除非要求） |
+| `/gameartkit 处理 <素材目录>` | 只产出 `<输入名>-spec/` 并汇报；不改产品代码 |
+| `/gameartkit 处理 <目录> 并实装` | 先出规格包；同一会话继续实装、验证、汇报 |
+| `/gameartkit 实装 <spec目录>` | 读现成规格包并实装 |
+| `/gameartkit 检查 <spec目录>` | check + 人工核对 + 报告；不写代码、不改 spec（除非要求） |
 
 - **默认标准浅层**。只有用户明确写 `--deep` 或「深度处理 / 高级深度」才进入深度模式；标准模式不做渲染/diff 循环。
 - 路径从用户文字或 `@` 引用取；**没给先问**，别猜 `/tmp`、别扫全盘。未经要求**不改产品代码**；只说“处理”就只交规格包；要实装就在本会话做完。

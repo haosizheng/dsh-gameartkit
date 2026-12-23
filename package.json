@@ -1,7 +1,7 @@
 {
-  "name": "gameartkit",
+  "name": "dsh-gameartkit",
   "version": "0.1.0",
-  "description": "DeepSeek Harness Host plugin: adds the bundled /artkit skill for turning game-art reference screenshots and split assets into a measured, verifiable spec package and implementing it in an existing project, with optional bounded preview QA.",
+  "description": "DeepSeek Harness Host plugin: adds the bundled /gameartkit skill for turning game-art reference screenshots and split assets into a measured, verifiable spec package and implementing it in an existing project, with optional bounded preview QA.",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -46,10 +46,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/haosizheng/gameartkit.git"
+    "url": "git+https://github.com/haosizheng/dsh-gameartkit.git"
   },
-  "homepage": "https://github.com/haosizheng/gameartkit#readme",
+  "homepage": "https://github.com/haosizheng/dsh-gameartkit#readme",
   "bugs": {
-    "url": "https://github.com/haosizheng/gameartkit/issues"
+    "url": "https://github.com/haosizheng/dsh-gameartkit/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

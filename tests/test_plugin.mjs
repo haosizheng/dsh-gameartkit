@@ -52,7 +52,7 @@ function fileCoveredByPatterns(rel, patterns) {
 }
 
 test('package.json: identity, license and bundle manifest', () => {
-  assert.equal(pkg.name, 'gameartkit')
+  assert.equal(pkg.name, 'dsh-gameartkit')
   assert.equal(pkg.license, 'MIT')
   assert.match(pkg.version, /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/)
   assert.equal(pkg.type, 'module', 'ESM entrypoint expected')
@@ -136,7 +136,7 @@ test('cordis.patch.yml inserts the package-named Host plugin', () => {
   assert.ok(rows.length >= 1, 'insert must contain at least one plugin row')
   const row = rows.find((r) => new RegExp(`name:\\s*['"]?${pkg.name}['"]?(\\s|$)`).test(r))
   assert.ok(row, `patch must insert plugin named ${pkg.name}`)
-  assert.match(row, /id:\s*['"]?gameartkit['"]?(\s|$)/)
+  assert.match(row, /id:\s*['"]?dsh-gameartkit['"]?(\s|$)/)
 })
 
 test('locale metadata and detail document are present and non-placeholder', () => {
@@ -155,7 +155,7 @@ test('locale metadata and detail document are present and non-placeholder', () =
   const detail = readFileSync(join(REPO, 'docs', 'DETAIL.md'), 'utf8')
   assert.ok(detail.trim().length > 200, 'DETAIL.md is unexpectedly short')
   assert.equal(looksLikePlaceholder(detail), false, 'DETAIL.md contains placeholder text')
-  assert.match(detail, /\/artkit/, 'DETAIL.md should explain the /artkit invocation')
+  assert.match(detail, /\/gameartkit/, 'DETAIL.md should explain the /gameartkit invocation')
   assert.ok(detail.length < 1024 * 1024, 'DETAIL.md exceeds 1 MiB detail limit')
 })
 
@@ -164,7 +164,7 @@ test('index.js exports the Host plugin activation shape', async () => {
   assert.equal(typeof mod.apply, 'function', 'index.js must export apply(ctx)')
   assert.ok(Array.isArray(mod.inject), 'inject must be an array')
   assert.ok(mod.inject.includes('skills'), "inject must include 'skills'")
-  assert.equal(mod.name, 'gameartkit')
+  assert.equal(mod.name, 'dsh-gameartkit')
 })
 
 function fakeCtx() {
@@ -213,7 +213,7 @@ async function loadPluginFrom(dir) {
   return { mod, provider: resolveProvider(registrations[0]), registrations, calls }
 }
 
-test('fake ctx: registers one provider that lists the bundled artkit skill', async () => {
+test('fake ctx: registers one provider that lists the bundled gameartkit skill', async () => {
   const { provider: p } = await loadPluginFrom(REPO)
   assert.equal(typeof p.list, 'function')
   assert.equal(typeof p.get, 'function')
@@ -224,7 +224,7 @@ test('fake ctx: registers one provider that lists the bundled artkit skill', asy
   assert.ok(Array.isArray(list), 'provider.list() must return an array')
   assert.equal(list.length, 1)
   const candidate = list[0]
-  assert.equal(candidate.name, 'artkit')
+  assert.equal(candidate.name, 'gameartkit')
   assert.equal(candidate.provider, p.name)
   assert.equal(candidate.source, 'bundled')
   assert.equal(typeof candidate.description, 'string')
@@ -255,8 +255,8 @@ test('provider.get returns complete SKILL.md body and rejects bad candidates', a
   const { provider: p } = await loadPluginFrom(REPO)
   const [candidate] = await p.list()
   const entry = await p.get(candidate)
-  assert.equal(entry.name, 'artkit')
-  assert.equal(entry.provider, 'gameartkit')
+  assert.equal(entry.name, 'gameartkit')
+  assert.equal(entry.provider, 'dsh-gameartkit')
   assert.equal(entry.source, 'bundled')
   assert.ok(entry.invocation?.modelInvocable === true && entry.invocation?.userInvocable === true)
   assert.equal(typeof entry.content, 'string')
@@ -266,10 +266,10 @@ test('provider.get returns complete SKILL.md body and rejects bad candidates', a
   const expected = stripFrontmatter(raw)
   assert.equal(entry.content, expected, 'get().content must be the full SKILL.md body')
   assert.ok(!entry.content.startsWith('---'), 'YAML frontmatter must be stripped from content')
-  assert.match(entry.content, /artkit/i)
+  assert.match(entry.content, /gameartkit/i)
   assert.ok(entry.resourceBase && entry.resourceBase.path, 'entry must carry resourceBase')
 
-  await assert.rejects(() => p.get({ ...candidate, name: 'not-artkit' }), Error)
+  await assert.rejects(() => p.get({ ...candidate, name: 'not-gameartkit' }), Error)
   await assert.rejects(() => p.get(null), Error)
 })
 
@@ -281,7 +281,7 @@ test('provider surfaces a missing bundled SKILL.md as an error naming its path',
     mkdirSync(join(tmp, 'skill'), { recursive: true })
     const { provider: p } = await loadPluginFrom(tmp)
     const [candidate] = await p.list()
-    assert.equal(candidate.name, 'artkit')
+    assert.equal(candidate.name, 'gameartkit')
     assert.ok(candidate.resourceBase.path.startsWith(realpathSync(tmp)))
     await assert.rejects(
       () => p.get(candidate),
@@ -304,14 +304,14 @@ test('provider rejects an empty or frontmatter-only SKILL.md', async () => {
     mkdirSync(join(tmp, 'skill'), { recursive: true })
     writeFileSync(
       join(tmp, 'skill', 'SKILL.md'),
-      '---\nname: artkit\ndescription: empty fixture\n---\n   \n',
+      '---\nname: gameartkit\ndescription: empty fixture\n---\n   \n',
       'utf8',
     )
     const { provider: p } = await loadPluginFrom(tmp)
     const [candidate] = await p.list()
     await assert.rejects(
       () => p.get(candidate),
-      (err) => err instanceof Error && /empty|SKILL\.md|artkit/i.test(err.message),
+      (err) => err instanceof Error && /empty|SKILL\.md|gameartkit/i.test(err.message),
     )
   } finally {
     rmSync(tmp, { recursive: true, force: true })

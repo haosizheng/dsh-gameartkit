@@ -2,9 +2,9 @@
 
 [English](README.md) | 简体中文
 
-**GameArtKit — 参考截图 + 拆分素材 → 实测规格 → 原地实装，面向小游戏 / Canvas UI；一个暴露 `/artkit` 的 DeepSeek Harness 插件。**
+**GameArtKit — 参考截图 + 拆分素材 → 实测规格 → 原地实装，面向小游戏 / Canvas UI；一个暴露 `/gameartkit` 的 DeepSeek Harness 插件。**
 
-GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置技能 `artkit`：把一张参考截图和手头现有的拆分素材整理成**可核对、可重建的像素规格包**；在你明确要求时，再按同一份规格把表现层实装进已有项目。它面向小游戏与 Canvas 界面——HUD、商店、结算页、暂停浮层等需要贴合真实布局与状态的场景。它是可安装的 DSH bundle，内含脚本与参考文档，不是复制进全局技能目录的一个 prompt 文件。
+GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置技能 `gameartkit`：把一张参考截图和手头现有的拆分素材整理成**可核对、可重建的像素规格包**；在你明确要求时，再按同一份规格把表现层实装进已有项目。它面向小游戏与 Canvas 界面——HUD、商店、结算页、暂停浮层等需要贴合真实布局与状态的场景。它是可安装的 DSH bundle，内含脚本与参考文档，不是复制进全局技能目录的一个 prompt 文件。
 
 它**不是**通用 screenshot→HTML 生成器：`preview.html` 是由规格驱动的复核产物，不是新生成的游戏页面。它不替代通用的截图生成代码工具或 design token 提取器，不训练模型。模型负责理解语义与做设计判断；确定性的文件清点、alpha 规范化、本地 Pillow/numpy 像素采样与实测、校验、构建和像素差异计算由工具调用完成。
 
@@ -23,10 +23,10 @@ GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置�
 在已安装本插件的 DSH 会话中输入：
 
 ```text
-/artkit 处理 <素材目录>
-/artkit 处理 <素材目录> 并实装
-/artkit 实装 <规格包目录>
-/artkit 检查 <规格包目录>
+/gameartkit 处理 <素材目录>
+/gameartkit 处理 <素材目录> 并实装
+/gameartkit 实装 <规格包目录>
+/gameartkit 检查 <规格包目录>
 ```
 
 - `处理`：在输入目录同级产出 `<输入名>-spec/` 并汇报，不改产品代码。
@@ -37,9 +37,9 @@ GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置�
 没给路径时会先询问，不猜目录。深度模式必须显式开启，例如：
 
 ```text
-/artkit --deep 处理 <素材目录>
-/artkit --deep 处理 <素材目录> 并实装
-/artkit 深度处理 <素材目录>
+/gameartkit --deep 处理 <素材目录>
+/gameartkit --deep 处理 <素材目录> 并实装
+/gameartkit 深度处理 <素材目录>
 ```
 
 「高级深度」同样有效。普通措辞、文件名或历史报告里的“深度”不会触发深度模式；标准模式不跑渲染/差异循环。
@@ -86,7 +86,7 @@ GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置�
 
 ## 安装
 
-> **发布状态：** v0.1.0 是初始公开预览，**尚未发布到 npm**，也尚未上架任何 DSH 插件市场。请从本地 clone 或打包出的 tarball 安装，不要期待 `npm install gameartkit` 已可用。
+> **发布状态：** v0.1.0 是初始公开预览，**尚未发布到 npm**，也尚未上架任何 DSH 插件市场。请从本地 clone 或打包出的 tarball 安装，不要期待 `npm install dsh-gameartkit` 已可用。
 
 环境要求：
 
@@ -105,16 +105,16 @@ python3 -m pip install pillow numpy
 
 ### A. 加到已有可用 profile
 
-先把仓库 clone 到当前目录（里面会出现 `gameartkit/` 文件夹）：
+先把仓库 clone 到当前目录（里面会出现 `dsh-gameartkit/` 文件夹）：
 
 ```bash
-git clone https://github.com/haosizheng/gameartkit.git
+git clone https://github.com/haosizheng/dsh-gameartkit.git
 ```
 
-在包含已克隆 `gameartkit/` 目录的上一级目录运行：
+在包含已克隆 `dsh-gameartkit/` 目录的上一级目录运行：
 
 ```bash
-dsh plugin --profile <your-profile> add ./gameartkit
+dsh plugin --profile <your-profile> add ./dsh-gameartkit
 ```
 
 把 `<your-profile>` 换成你已经在用的 profile 名称。也可以在那个正在运行的 profile 里通过 Plugin Manager 安装。
@@ -124,22 +124,22 @@ dsh plugin --profile <your-profile> add ./gameartkit
 先用 DSH 随附的 `web` 模板初始化新 profile。`--dump-config` 只打印合成配置后退出，因此 profile 会先建好但不会在插件安装前启动：
 
 ```bash
-dsh --profile artkit-dev --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile artkit-dev add ./gameartkit
-dsh --profile artkit-dev
+dsh --profile gameartkit-dev --from-default-profile web --dump-config > /dev/null
+dsh plugin --profile gameartkit-dev add ./dsh-gameartkit
+dsh --profile gameartkit-dev
 ```
 
-第一条命令创建包含 `dsh-base` 与 `dsh-web-app` 的 profile；第二条把仓库中的 GameArtKit 安装进去；第三条用这个 profile 启动 Web UI。`dsh --profile artkit-dev --help` 可查看 `--port`、`--no-open` 等选项。
+第一条命令创建包含 `dsh-base` 与 `dsh-web-app` 的 profile；第二条把仓库中的 GameArtKit 安装进去；第三条用这个 profile 启动 Web UI。`dsh --profile gameartkit-dev --help` 可查看 `--port`、`--no-open` 等选项。
 
 > **`--from-default-profile` 会替换同名 profile**，用随附模板的全新副本覆盖它。只用于新 profile 名称，或你确实想重置它时；不要对需要保留内容的已有 profile 运行。
 
 ### 从打包 tarball 安装
 
-在仓库根目录运行 `npm pack` 会生成 `gameartkit-0.1.0.tgz`。把上面的 `./gameartkit` 换成这个路径即可：
+在仓库根目录运行 `npm pack` 会生成 `dsh-gameartkit-0.1.0.tgz`。把上面的 `./dsh-gameartkit` 换成这个路径即可：
 
 ```bash
 npm pack
-dsh plugin --profile <your-profile> add ./gameartkit-0.1.0.tgz
+dsh plugin --profile <your-profile> add ./dsh-gameartkit-0.1.0.tgz
 ```
 
 新 profile 也要先按方案 B 用 `web` 模板初始化，再添加 tarball，然后启动。安装按 profile 生效；skill 作为插件包内资源随包分发，不依赖全局安装的用户 skill。

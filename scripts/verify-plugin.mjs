@@ -28,7 +28,7 @@ const assertInsideRoot = (name) => {
 const pkg = JSON.parse(await readText('package.json'))
 
 // npm and DSH bundle manifest basics.
-assert.equal(pkg.name, 'gameartkit')
+assert.equal(pkg.name, 'dsh-gameartkit')
 assert.match(pkg.version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/)
 assert.equal(pkg.license, 'MIT')
 assert.equal(pkg.type, 'module')
@@ -51,8 +51,8 @@ assert.ok(pkg.peerDependencies === undefined || !Object.keys(pkg.peerDependencie
 // The patch inserts exactly the Host row that resolves this package's index.js.
 const patch = await readText('cordis.patch.yml')
 assert.match(patch, /^- insert:\s*$/m)
-assert.match(patch, /^\s+- id: ['"]?gameartkit['"]?\s*$/m)
-assert.match(patch, /^\s+name: ['"]?gameartkit['"]?\s*$/m)
+assert.match(patch, /^\s+- id: ['"]?dsh-gameartkit['"]?\s*$/m)
+assert.match(patch, /^\s+name: ['"]?dsh-gameartkit['"]?\s*$/m)
 await access(assertInsideRoot(pkg.dsh.bundle.patch), constants.R_OK)
 
 // Locale metadata read by Plugin Manager, without activating the plugin.
@@ -61,7 +61,7 @@ for (const locale of ['en', 'zh']) {
   assert.equal(meta?.title, 'GameArtKit')
   assert.ok(typeof meta?.description === 'string' && meta.description.length > 40, `${locale} meta.description is too short`)
   assert.equal(meta?.detail, 'docs/DETAIL.md')
-  assert.ok(meta.description.includes('/artkit'), `${locale} description must name the /artkit command`)
+  assert.ok(meta.description.includes('/gameartkit'), `${locale} description must name the /gameartkit command`)
   assert.match(meta.description, /--deep/)
   assert.match(meta.description, /Python 3\.10/)
   assert.match(meta.description, /Pillow/)
@@ -73,7 +73,7 @@ for (const locale of ['en', 'zh']) {
 const detailPath = assertInsideRoot('docs/DETAIL.md')
 assert.ok((await stat(detailPath)).size < 1024 * 1024, 'DETAIL.md must fit pluginManager.detailMaxBytes')
 const detail = await readText('docs/DETAIL.md')
-for (const needle of ['/artkit', '--deep', 'Python 3.10', 'Pillow', 'numpy', 'Chrome', 'not']) {
+for (const needle of ['/gameartkit', '--deep', 'Python 3.10', 'Pillow', 'numpy', 'Chrome', 'not']) {
   assert.ok(detail.includes(needle), `DETAIL.md must mention ${needle}`)
 }
 assert.match(detail, /not\*\* a screenshot-to-HTML game generator/i)
@@ -109,7 +109,7 @@ for (const [, id] of icon.matchAll(/url\(#([^)]+)\)/g)) {
 // Import the plugin through a fake ctx that records registerProvider().
 async function loadProvider(entry) {
   const plugin = await import(pathToFileURL(entry).href)
-  assert.equal(plugin.name, 'gameartkit')
+  assert.equal(plugin.name, 'dsh-gameartkit')
   assert.deepEqual(plugin.inject, ['skills'])
   assert.equal(typeof plugin.apply, 'function')
 
@@ -128,12 +128,12 @@ async function loadProvider(entry) {
 }
 
 const provider = await loadProvider(resolve(root, 'index.js'))
-assert.equal(provider.name, 'gameartkit')
+assert.equal(provider.name, 'dsh-gameartkit')
 const listed = await provider.list({})
 assert.equal(listed.length, 1)
 const candidate = listed[0]
-assert.equal(candidate.name, 'artkit')
-assert.equal(candidate.provider, 'gameartkit')
+assert.equal(candidate.name, 'gameartkit')
+assert.equal(candidate.provider, 'dsh-gameartkit')
 assert.equal(candidate.source, 'bundled')
 assert.equal(candidate.rank, 600)
 assert.deepEqual(candidate.invocation, { modelInvocable: true, userInvocable: true })
@@ -147,8 +147,8 @@ for (const file of ['SKILL.md', 'scripts/artkit.py', 'references/spec-schema.md'
 }
 
 const skill = await provider.get(candidate)
-assert.equal(skill.name, 'artkit')
-assert.equal(skill.provider, 'gameartkit')
+assert.equal(skill.name, 'gameartkit')
+assert.equal(skill.provider, 'dsh-gameartkit')
 assert.equal(skill.source, 'bundled')
 assert.deepEqual(skill.invocation, { modelInvocable: true, userInvocable: true })
 assert.equal(skill.resourceBase.kind, 'directory')
@@ -157,7 +157,7 @@ assert.equal(skill.path, join(root, 'skill', 'SKILL.md'))
 assert.ok(skill.content.length > 0, 'SKILL.md body must not be empty')
 assert.ok(!skill.content.startsWith('---'), 'YAML frontmatter must not leak into the model-facing body')
 assert.match(skill.content, /#\s/, 'SKILL.md body should be Markdown')
-await assert.rejects(() => provider.get({ name: 'not-artkit' }), /unexpected candidate/i)
+await assert.rejects(() => provider.get({ name: 'not-gameartkit' }), /unexpected candidate/i)
 
 // A broken and a missing skill body must both produce a clear error.
 const tmp = await mkdtemp(join(tmpdir(), 'gameartkit-verify-'))
@@ -178,16 +178,16 @@ try {
   // Restoring the file makes the same provider usable again (get() reads it fresh).
   await mkdir(join(tmp, 'skill'), { recursive: true })
   await cp(join(root, 'skill', 'SKILL.md'), join(tmp, 'skill', 'SKILL.md'))
-  assert.equal((await broken.get(brokenCandidate)).name, 'artkit')
+  assert.equal((await broken.get(brokenCandidate)).name, 'gameartkit')
 
   // Frontmatter with no instruction body is an error, not an empty skill.
-  await writeFile(join(tmp, 'skill', 'SKILL.md'), '---\nname: artkit\ndescription: x\n---\n   \n')
+  await writeFile(join(tmp, 'skill', 'SKILL.md'), '---\nname: gameartkit\ndescription: x\n---\n   \n')
   await assert.rejects(() => broken.get(brokenCandidate), /empty instruction body/i)
 
-  await writeFile(join(tmp, 'skill', 'SKILL.md'), '---\nname: artkit\ndescription: x\nno close\n')
+  await writeFile(join(tmp, 'skill', 'SKILL.md'), '---\nname: gameartkit\ndescription: x\nno close\n')
   await assert.rejects(() => broken.get(brokenCandidate), /unterminated YAML frontmatter/i)
 } finally {
   await rm(tmp, { recursive: true, force: true })
 }
 
-console.log(`PASS GameArtKit plugin shell: provider gameartkit → artkit, ${skill.content.length} body chars, resourceBase skill/ resolves, missing/empty failure path covered by missing-body check.`)
+console.log(`PASS GameArtKit plugin shell: provider dsh-gameartkit → gameartkit, ${skill.content.length} body chars, resourceBase skill/ resolves, missing/empty failure path covered by missing-body check.`)

@@ -69,7 +69,7 @@ examples/
 ## 如何重生成
 
 ```bash
-cd <gameartkit 仓库根目录>
+cd <dsh-gameartkit 仓库根目录>
 
 # 全量重建（raw 素材 → 参考图 → spec.json → check → build → Chrome 截图 → README）
 python3 examples/tools/build_demo.py

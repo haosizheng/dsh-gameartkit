@@ -51,21 +51,21 @@ Use a copy if you want to run `build`, so generated changes do not mix with your
 
 ## Trying the plugin locally
 
-Use the `dsh` CLI version that matches the runtime you will launch (`0.3.0-rc.4` or compatible); an older `0.2.x` `dsh` may be first on `PATH`. `dsh plugin` also requires `pnpm` on `PATH`. Clone the repository if you have not already (`git clone https://github.com/haosizheng/gameartkit.git`), then from the directory that contains your clone, add the plugin to an existing profile you already launch:
+Use the `dsh` CLI version that matches the runtime you will launch (`0.3.0-rc.4` or compatible); an older `0.2.x` `dsh` may be first on `PATH`. `dsh plugin` also requires `pnpm` on `PATH`. Clone the repository if you have not already (`git clone https://github.com/haosizheng/dsh-gameartkit.git`), then from the directory that contains your clone, add the plugin to an existing profile you already launch:
 
 ```bash
-dsh plugin --profile <your-profile> add ./gameartkit
+dsh plugin --profile <your-profile> add ./dsh-gameartkit
 ```
 
 For a brand-new profile, initialize it from the shipped `web` template first. `dsh plugin` alone creates only a `dsh-base` profile without the web app:
 
 ```bash
-dsh --profile artkit-dev --from-default-profile web --dump-config > /dev/null
-dsh plugin --profile artkit-dev add ./gameartkit
-dsh --profile artkit-dev
+dsh --profile gameartkit-dev --from-default-profile web --dump-config > /dev/null
+dsh plugin --profile gameartkit-dev add ./dsh-gameartkit
+dsh --profile gameartkit-dev
 ```
 
-`--from-default-profile` replaces the named profile with a fresh template copy; only use it with a new name or when you deliberately want to reset it. You can also run `npm pack` and pass `./gameartkit-0.1.0.tgz` to the `add` command instead of the checkout path.
+`--from-default-profile` replaces the named profile with a fresh template copy; only use it with a new name or when you deliberately want to reset it. You can also run `npm pack` and pass `./dsh-gameartkit-0.1.0.tgz` to the `add` command instead of the checkout path.
 
 After changing the checkout, rebuild any generated preview with the bundled scripts and re-run the checks above.
 

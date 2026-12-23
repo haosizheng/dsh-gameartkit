@@ -1,24 +1,24 @@
 /**
  * GameArtKit — DeepSeek Harness Host plugin.
  *
- * Registers one immutable, bundled skill provider named `gameartkit` that owns
- * the `artkit` skill. The skill body and all of its references/scripts ship
+ * Registers one immutable, bundled skill provider named `dsh-gameartkit` that owns
+ * the `gameartkit` skill. The skill body and all of its references/scripts ship
  * inside this package under ./skill/. DeepSeek Harness exposes the skill to
- * the model and as the user command `/artkit`.
+ * the model and as the user command `/gameartkit`.
  */
 
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-const PROVIDER_NAME = 'gameartkit'
-const SKILL_NAME = 'artkit'
+const PROVIDER_NAME = 'dsh-gameartkit'
+const SKILL_NAME = 'gameartkit'
 const SKILL_SOURCE = 'bundled'
 
 // Same precedence tier as the other packaged/bundled skill providers in DSH.
 const SKILL_RANK = 600
 
 const SKILL_DESCRIPTION =
-  'Turn game-art reference screenshots and split assets into a measured, verifiable artkit spec package (spec.json, assets, annotated references, preview) and implement that spec in an existing project. Use when the user invokes /artkit or asks to process, inspect, implement, or QA game-art assets. Optional --deep adds a bounded preview render/compare/repair QA loop.'
+  'Turn game-art reference screenshots and split assets into a measured, verifiable artkit spec package (spec.json, assets, annotated references, preview) and implement that spec in an existing project. Use when the user invokes /gameartkit or asks to process, inspect, implement, or QA game-art assets. Optional --deep adds a bounded preview render/compare/repair QA loop.'
 
 const SKILL_BODY_URL = new URL('./skill/SKILL.md', import.meta.url)
 const SKILL_DIR = fileURLToPath(new URL('./skill/', import.meta.url))
@@ -60,7 +60,7 @@ async function readSkillBody() {
   } catch (cause) {
     throw new Error(
       `GameArtKit could not read its bundled skill at ${fileURLToPath(SKILL_BODY_URL)}. ` +
-        'Reinstall the gameartkit bundle so its packaged skill/ directory is present.',
+        'Reinstall the dsh-gameartkit bundle so its packaged skill/ directory is present.',
       { cause },
     )
   }
@@ -112,12 +112,12 @@ const provider = {
 }
 
 /** Cordis plugin name. */
-export const name = 'gameartkit'
+export const name = 'dsh-gameartkit'
 
 /** The skill registry is the only Host service this plugin needs. */
 export const inject = ['skills']
 
-/** Register the bundled `artkit` skill provider on `ctx.skills`. */
+/** Register the bundled `gameartkit` skill provider on `ctx.skills`. */
 export function apply(ctx) {
   ctx.skills.registerProvider(() => provider)
 }

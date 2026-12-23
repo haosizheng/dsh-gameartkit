@@ -8,8 +8,8 @@ This is the first public preview. The package is **not yet published on npm**; i
 
 ### Added
 
-- **DeepSeek Harness Host plugin bundle** named `gameartkit`, declaring `engines.dsh: ^0.3.0-rc.4` and `engines.node: >=20`. It has no runtime npm dependencies and adds no Client UI, tool, service, or network call. `index.js` registers one bundled skill provider (`gameartkit`) through `ctx.skills.registerProvider`; `cordis.patch.yml` inserts the Host row, and locale/icon/detail metadata is included for DSH.
-- **Bundled `artkit` skill**, available to the model and as the user command `/artkit`. It covers:
+- **DeepSeek Harness Host plugin bundle** named `dsh-gameartkit`, declaring `engines.dsh: ^0.3.0-rc.4` and `engines.node: >=20`. It has no runtime npm dependencies and adds no Client UI, tool, service, or network call. `index.js` registers one bundled skill provider (`dsh-gameartkit`) through `ctx.skills.registerProvider`; `cordis.patch.yml` inserts the Host row, and locale/icon/detail metadata is included for DSH.
+- **Bundled `gameartkit` skill**, available to the model and as the user command `/gameartkit`. It covers:
   - `处理 <assets-folder>` — inspect and measure a reference screenshot plus split art into an `<assets-folder>-spec/` package without changing project code;
   - `处理 <assets-folder> 并实装` and `实装 <spec-folder>` — implement the spec inside an existing project following that project's instructions and conventions;
   - `检查 <spec-folder>` — validate and review a spec package without editing it.

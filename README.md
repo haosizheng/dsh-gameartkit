@@ -1,5 +1,7 @@
 # GameArtKit
 
+English | [简体中文](README.zh.md)
+
 **GameArtKit — screenshot + split art → measured spec → in-place implementation for mini-game/Canvas UIs; a DeepSeek Harness plugin exposing `/artkit`.**
 
 GameArtKit is a Host-only plugin bundle for DeepSeek Harness (DSH). It registers a bundled skill, `artkit`, that turns a reference screenshot and the art pieces you supply into a **measured, checkable spec package** — and, when you ask for it, uses that same spec to implement the visuals in an existing project. It is built for mini-game and Canvas interfaces: HUDs, shops, result screens, pause panels, and other overlays where the art must fit real layout and state. It is an installable DSH bundle with packaged scripts and references, not just a prompt file copied into a global skills directory.

@@ -1,5 +1,7 @@
 # GameArtKit
 
+[English](README.md) | 简体中文
+
 **GameArtKit — 参考截图 + 拆分素材 → 实测规格 → 原地实装，面向小游戏 / Canvas UI；一个暴露 `/artkit` 的 DeepSeek Harness 插件。**
 
 GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置技能 `artkit`：把一张参考截图和手头现有的拆分素材整理成**可核对、可重建的像素规格包**；在你明确要求时，再按同一份规格把表现层实装进已有项目。它面向小游戏与 Canvas 界面——HUD、商店、结算页、暂停浮层等需要贴合真实布局与状态的场景。它是可安装的 DSH bundle，内含脚本与参考文档，不是复制进全局技能目录的一个 prompt 文件。

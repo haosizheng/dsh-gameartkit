@@ -105,6 +105,12 @@ You can add GameArtKit to a DSH profile that can already run a session, or creat
 
 ### A. Add to an existing usable profile
 
+Clone the repository next to the profile you use (the `gameartkit/` folder lives in the current directory):
+
+```bash
+git clone https://github.com/haosizheng/gameartkit.git
+```
+
 From the directory that contains your cloned `gameartkit/` folder:
 
 ```bash

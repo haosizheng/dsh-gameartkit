@@ -43,5 +43,13 @@
   "engines": {
     "node": ">=20",
     "dsh": "^0.3.0-rc.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haosizheng/gameartkit.git"
+  },
+  "homepage": "https://github.com/haosizheng/gameartkit#readme",
+  "bugs": {
+    "url": "https://github.com/haosizheng/gameartkit/issues"
   }
 }

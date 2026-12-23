@@ -103,6 +103,12 @@ python3 -m pip install pillow numpy
 
 ### A. 加到已有可用 profile
 
+先把仓库 clone 到当前目录（里面会出现 `gameartkit/` 文件夹）：
+
+```bash
+git clone https://github.com/haosizheng/gameartkit.git
+```
+
 在包含已克隆 `gameartkit/` 目录的上一级目录运行：
 
 ```bash

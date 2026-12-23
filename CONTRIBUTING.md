@@ -51,7 +51,7 @@ Use a copy if you want to run `build`, so generated changes do not mix with your
 
 ## Trying the plugin locally
 
-Use the `dsh` CLI version that matches the runtime you will launch (`0.3.0-rc.4` or compatible); an older `0.2.x` `dsh` may be first on `PATH`. `dsh plugin` also requires `pnpm` on `PATH`. From the directory that contains your clone, add the plugin to an existing profile you already launch:
+Use the `dsh` CLI version that matches the runtime you will launch (`0.3.0-rc.4` or compatible); an older `0.2.x` `dsh` may be first on `PATH`. `dsh plugin` also requires `pnpm` on `PATH`. Clone the repository if you have not already (`git clone https://github.com/haosizheng/gameartkit.git`), then from the directory that contains your clone, add the plugin to an existing profile you already launch:
 
 ```bash
 dsh plugin --profile <your-profile> add ./gameartkit

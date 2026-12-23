@@ -1,0 +1,47 @@
+{
+  "name": "gameartkit",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness Host plugin: adds the bundled /artkit skill for turning game-art reference screenshots and split assets into a measured, verifiable spec package and implementing it in an existing project, with optional bounded preview QA.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "game-art",
+    "artkit",
+    "design-to-code"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "skill",
+    "!skill/**/__pycache__",
+    "!skill/**/*.pyc",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.4"
+  }
+}

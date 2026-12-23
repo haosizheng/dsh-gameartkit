@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猫爪骰子铺 · 合成示例（paw-dice） · artkit 预览</title>
+<style>
+:root{--bg:#0d0f14;--panel:#151922;--line:#293040;--fg:#e9ecf3;--muted:#8e98ad;--accent:#ffd166;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:13.5px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:50;padding:12px 20px;background:rgba(13,15,20,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);}
+header h1{margin:0;font-size:17px;font-weight:650;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+header h1 small{font-weight:400;color:var(--muted);font-size:12px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.badge{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted)}
+.badge.warn{color:#ffd166;border-color:#6b5a2a;background:#2a2413}
+main{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 20px 40px;align-items:start;}
+@media(max-width:1180px){main{grid-template-columns:1fr;}}
+aside{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto;display:flex;flex-direction:column;gap:10px}
+@media(max-width:1180px){aside{position:static;max-height:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.card h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.row{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:none;border:0;color:var(--fg);font:inherit;padding:2px 4px;border-radius:5px;cursor:pointer;line-height:1.5}
+.row:hover{background:#1e2533}
+.row.active{background:#2a3348;box-shadow:inset 2px 0 0 var(--accent)}
+.row .dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.row .nid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+.row .t{font-size:10px;color:var(--muted);margin-left:auto}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.views{grid-template-columns:1fr}}
+.pane{min-width:0}
+.pane h2{font-size:12px;color:var(--muted);margin:2px 0 7px;font-weight:600;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+.pane h2 span{font-weight:400}
+.stage{position:relative;width:100%;max-width:470px;margin:0 auto;background:#000;border-radius:8px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.45);}
+.stage > img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;}
+#boxes{position:absolute;inset:0;}
+.box{position:absolute;border:1.4px solid var(--c,#fff);border-radius:2px;pointer-events:auto;cursor:pointer;background:transparent;}
+.box.group{border-style:dashed;opacity:.75;pointer-events:none}
+.box.bg{display:none}
+.box.active{outline:2px solid #fff;outline-offset:1px;background:rgba(255,209,102,.16);z-index:9;opacity:1;}
+.box .tag{display:none;position:absolute;left:-1px;top:-1px;transform:translateY(-100%);background:#050608;color:#fff;border:1px solid var(--c);padding:0 4px;font:10px/1.5 ui-monospace,Menlo,monospace;white-space:nowrap;border-radius:3px;}
+.box:hover .tag,.box.active .tag{display:block}
+#rebuilt{display:block;width:100%;height:auto;background:#000;border-radius:8px;max-width:470px;margin:0 auto;box-shadow:0 8px 32px rgba(0,0,0,.45);}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:12px;align-items:center}
+.toolbar label{display:flex;gap:5px;align-items:center;cursor:pointer}
+#detail{white-space:pre-wrap;word-break:break-word;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;max-height:280px;overflow:auto;color:#cfd6e6}
+.issue{border-top:1px solid var(--line);padding:6px 0;font-size:12px}
+.issue:first-child{border-top:0}
+.issue .id{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.issue .sev{font-size:10px;border-radius:4px;padding:0 4px;margin-left:4px;border:1px solid #555}
+.issue.high .sev{color:#ff8a7a;border-color:#7a3a34}
+.issue .detail{color:var(--muted);margin-top:2px}
+details summary{cursor:pointer;color:var(--accent);font-size:12px}
+footer{color:var(--muted);font-size:11px;padding:0 20px 20px}
+kbd{background:#222;border:1px solid #444;border-radius:3px;padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>猫爪骰子铺 · 合成示例（paw-dice） <small>artkit 规格预览</small></h1>
+  <div class="badges">
+    <span class="badge">1170 × 2532 ref px</span>
+    <span class="badge">390 × 844 pt @3x</span>
+    <span class="badge">41 个节点</span>
+    <span class="badge">5 个素材</span>
+    <span class="badge warn">5 条待确认</span>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h2>节点（点一行 / 点框查看）</h2>
+      <div id="list"></div>
+    </div>
+    <div class="card">
+      <h2>选中节点 · spec 原文</h2>
+      <pre id="detail">点右侧或上面任一节点。</pre>
+    </div>
+    <div class="card">
+      <details id="issues" open>
+        <summary>⚠ 待确认（5）</summary>
+        <div id="issueList"></div>
+      </details>
+    </div>
+  </aside>
+  <section class="pane">
+    <h2>参考图 <span>+ 标注框</span></h2>
+    <div class="stage" id="stage">
+      <img id="refimg" src="reference/reference.jpg" alt="reference">
+      <div id="boxes"></div>
+    </div>
+    <div class="toolbar">
+      <label><input type="checkbox" id="chkBoxes" checked> 标注框</label>
+      <label><input type="checkbox" id="chkGroups"> 分组虚线框</label>
+      <span>参考图=1170×2532</span>
+    </div>
+  </section>
+  <section class="pane">
+    <h2>按 spec 重建 <span>（示意：字体是系统替代，可能和参考略有差异）</span></h2>
+    <canvas id="rebuilt" width="1170" height="2532"></canvas>
+    <div class="toolbar"><span id="rebuildState">加载中…</span></div>
+  </section>
+</main>
+<footer>spec.json 是唯一真源；<a href="spec.json">打开 spec.json</a> · <a href="README.md">README.md</a> · <a href="reference/annotated.png">annotated.png</a> · <a href="reference/grid.png">grid.png</a>。<br>本页由 artkit build 生成；改 spec.json 后重跑即可。</footer>
+<script id="specData" type="application/json">{"schema": "artkit-spec/1", "id": "paw-dice", "title": "猫爪骰子铺 · 合成示例（paw-dice）", "description": "100% 合成/原创的竖屏 mini-game 整屏 UI：夜间市集里的骰子铺选卡开掷页（标题牌 + 主推骰子卡 + 爪币余额 + 主按钮）。1170×2532 ref px = 390×844pt @3x，无设备 chrome。", "createdAt": "2026-12-24", "coordinateSystem": {"unit": "ref px", "width": 1170, "height": 2532, "rectFormat": "[x, y, w, h]；原点左上；单位=参考图像素", "dpr": 3, "logicalSize": {"width": 390, "height": 844, "unit": "pt/css px"}, "design720": {"width": 720, "height": 1558.15, "factorFromReference": 0.615385}, "contentArea": {"rect": [0, 0, 1170, 2532], "note": "整张合成参考图都是游戏画面，没有设备黑边/刘海/状态栏/Home 条；全屏可绘。"}, "conversion": "pt = ref px ÷3；720 设计 = ref px ×0.615385；运行时 = ref px × 实际宽 / 1170。"}, "tokens": {"colors": {"background-base": {"hex": "#211744", "usage": "全屏底色（scene.base）"}, "stage-fill": {"hex": "#2E2263", "usage": "圆角舞台底板（scene.stage）"}, "stage-edge": {"hex": "#4C3AA3", "usage": "舞台 6px 内描边"}, "chip-fill": {"hex": "#3B2C82", "usage": "左上关卡胶囊填充（hud.level.plate）"}, "chip-coin-fill": {"hex": "#35276F", "usage": "右上余额胶囊填充（hud.coin.plate）"}, "chip-edge": {"hex": "#6A56C9", "usage": "两枚胶囊 5px 内描边"}, "ink": {"hex": "#2A1745", "usage": "墨紫描边/深色文字（卡名、按钮文字）；大部分描边烘焙在素材位图里", "bakedInAssets": true}, "ink-deep": {"hex": "#150C2B", "usage": "素材硬投影（卡框 +12/+16、按钮 +10/+14、标题牌 +12/+16）", "bakedInAssets": true}, "cream": {"hex": "#FFF3D9", "usage": "标题字填充、猫爪徽章底（烘焙在标题牌位图）", "bakedInAssets": true}, "gold": {"hex": "#FFC53D", "usage": "金币/按钮/星星主色系（烘焙在素材）+ 当前步骤点 fill", "bakedInAssets": true}, "coral": {"hex": "#FF6B57", "usage": "标题牌横幅、骰子圆点、卡框渐变主色（烘焙在素材）", "bakedInAssets": true}, "mint": {"hex": "#37D7B4", "usage": "画窗渐变、彩纸圆点", "bakedInAssets": true}, "level-text": {"hex": "#FFE7B0", "usage": "关卡标签文字"}, "coin-value": {"hex": "#FFF3D9", "usage": "余额数字"}, "card-name": {"hex": "#2A1745", "usage": "卡名文字"}, "card-desc": {"hex": "#6B4E86", "usage": "卡面说明文字"}, "promo-text": {"hex": "#FFD766", "usage": "活动提示文字"}, "button-label": {"hex": "#2A1745", "usage": "主按钮文字"}, "footer-hint": {"hex": "#CBB8F2", "usage": "底部提示小字"}, "step-active": {"hex": "#FFC53D", "usage": "当前步骤点"}, "step-idle": {"hex": "#7E6BC4", "usage": "未激活步骤点"}, "confetti-gold": {"hex": "#FFC53D", "usage": "彩纸"}, "confetti-coral": {"hex": "#FF6B57", "usage": "彩纸"}, "confetti-mint": {"hex": "#37D7B4", "usage": "彩纸"}, "confetti-violet": {"hex": "#8D7BE0", "usage": "彩纸"}}, "radii": {"stage": 120, "hud-chip": 52, "step-pip": 7, "title-banner": {"value": 60, "note": "烘焙在 title-plaque 位图"}, "title-pill": {"value": 35, "note": "烘焙在 title-plaque 位图"}, "card-outer": {"value": 92, "note": "烘焙在 card-base 位图"}, "card-inner": {"value": 64, "note": "烘焙在 card-base 位图"}, "card-art-window": {"value": 46, "note": "烘焙在 card-base 位图"}, "card-name-plate": {"value": 58, "note": "烘焙在 card-base 位图"}, "button": {"value": 118, "note": "烘焙在 button-primary 位图（本体 236 高的一半）"}}, "strokes": {"stage": {"width": 6, "color": "#4C3AA3", "align": "inside"}, "hud-chip": {"width": 5, "color": "#6A56C9", "align": "inside"}, "asset-outline": {"width": "7–14 (ref px)", "color": "#2A1745", "note": "素材贴纸描边，烘焙在各自 PNG 内", "bakedInAssets": true}}}, "typography": {"meta": {"fontFamily": "未随包分发字体。合成参考图用本机 macOS 系统字体栅格化：中文/符号 = Hiragino Sans GB（W6 对应 700–900，W3 对应 400）；数字 = Arial Rounded MT Bold（单字重粗体，登记 400）。", "fontSizeBasis": "fontSize 单位 = 参考图像素（ref px）；designFontSize = 720 宽设计坐标（ref px × 0.615385，保留 2 位小数）。", "inkRectDefinition": "text 节点的 rect = 参考图里这行字「有颜色墨迹」的外接框（本页文字均无描边；由 Pillow alpha 墨迹 bbox 实测），不是 CSS line box。", "fontsBundled": false, "note": "本包 assets 里没有任何字体文件。preview 在 macOS 上会命中同名字体，其它平台回退到 PingFang/微软雅黑/Noto 等，墨迹宽高可能差几 px。详见 ISSUE-01。"}, "levelLabel": {"fontSize": 52, "designFontSize": 32.0, "fontWeight": 800, "fontFamily": "Hiragino Sans GB", "color": "#FFE7B0", "lineHeight": null, "note": "关卡标签（示例文案）。落在左上胶囊内，按胶囊中心对齐；实际替换成「第 12 关」等更宽文案时保持中心对齐。"}, "coinValue": {"fontSize": 58, "designFontSize": 35.69, "fontWeight": 400, "fontFamily": "Arial Rounded MT Bold", "color": "#FFF3D9", "lineHeight": null, "note": "爪币余额（示例数值 1,280，动态）。Arial Rounded MT Bold 本身是粗体单字重，登记 400 防止浏览器伪加粗；数字带千分位逗号，换成更多位时向左扩展、保持右侧 20px 内边距。"}, "cardName": {"fontSize": 96, "designFontSize": 59.08, "fontWeight": 900, "fontFamily": "Hiragino Sans GB", "color": "#2A1745", "lineHeight": null, "note": "卡牌名（示例文案「金枪鱼骰」）。压在 card-base 已烘焙的米金名牌底板上，按名牌中心居中。"}, "cardDesc": {"fontSize": 46, "designFontSize": 28.31, "fontWeight": 700, "fontFamily": "Hiragino Sans GB", "color": "#6B4E86", "lineHeight": null, "note": "卡牌效果说明（示例文案，可改）。居中于卡面，位于名牌与三颗烘焙星之间。"}, "promoLine": {"fontSize": 46, "designFontSize": 28.31, "fontWeight": 700, "fontFamily": "Hiragino Sans GB", "color": "#FFD766", "lineHeight": null, "note": "活动提示（示例文案，可改）。居中于卡框与主按钮之间。"}, "buttonLabel": {"fontSize": 116, "designFontSize": 71.38, "fontWeight": 900, "fontFamily": "Hiragino Sans GB", "color": "#2A1745", "lineHeight": null, "note": "主按钮文案「开 掷！」（含两个半角空格，示例文案）。居中于按钮「本体」矩形（不含右下硬投影），不是 cta.bg.rect 的几何中心。"}, "footerHint": {"fontSize": 40, "designFontSize": 24.62, "fontWeight": 400, "fontFamily": "Hiragino Sans GB", "color": "#CBB8F2", "lineHeight": null, "note": "底部小字提示（示例文案）。较细字重（Hiragino Sans GB W3）；与粗体混排时按墨迹中心校准。"}}, "inputs": [{"file": "source/reference.jpg", "kind": "synthetic-reference", "format": "JPEG", "size": [1170, 2532], "sha256": "1ed3603558226bef51d1244f90abb73287dc229c4bccdabc9d77fe646fd0bada", "note": "由 examples/tools/build_demo.py 合成的整屏参考图（1170×2532，@3x，无设备黑边）；不是真实设备截图。"}, {"file": "source/raw/title-plaque.raw.png", "kind": "synthetic-raw-cutout", "format": "PNG", "size": [1080, 400], "sha256": "cfd578bfc0b7fc8289bdf03cf9331656e7244d9c0668ce64aafd9764556df474", "note": "原创 raw 素材（带透明留白 40px/边）；经 normalize 得到 assets/title-plaque.png（trim=[63, 49, 966, 294]）。"}, {"file": "source/raw/card-base.raw.png", "kind": "synthetic-raw-cutout", "format": "PNG", "size": [936, 1196], "sha256": "38121611dfc6daaf428c021a439d06a8c6efeb0121b6ed09e61beedb6ff7085b", "note": "原创 raw 素材（带透明留白 48px/边）；经 normalize 得到 assets/card-base.png（trim=[47, 47, 814, 1058]）。"}, {"file": "source/raw/button-primary.raw.png", "kind": "synthetic-raw-cutout", "format": "PNG", "size": [1016, 376], "sha256": "223f73bc2256d3f65147bed849174a29a12b504701aba3155209998cd3491f59", "note": "原创 raw 素材（带透明留白 48px/边）；经 normalize 得到 assets/button-primary.png（trim=[47, 47, 892, 252]）。"}, {"file": "source/raw/coin-paw.raw.png", "kind": "synthetic-raw-cutout", "format": "PNG", "size": [180, 180], "sha256": "ca137f60578d4cb0b0e782395ba973555214c7b97468fd4faa15080c19ec7327", "note": "原创 raw 素材（带透明留白 44px/边）；经 normalize 得到 assets/coin-paw.png（trim=[43, 43, 94, 94]）。"}, {"file": "source/raw/die-tuna.raw.png", "kind": "synthetic-raw-cutout", "format": "PNG", "size": [536, 536], "sha256": "6699cbfc6d49856a24fdcdfc36ac69d8ca0b49c31fee93baa25dc2645c4e4dc0", "note": "原创 raw 素材（带透明留白 48px/边）；经 normalize 得到 assets/die-tuna.png（trim=[94, 106, 350, 375]）。"}], "reference": {"file": "reference/reference.jpg", "format": "JPEG", "size": [1170, 2532], "sha256": "1ed3603558226bef51d1244f90abb73287dc229c4bccdabc9d77fe646fd0bada", "note": "合成参考图（同 source/reference.jpg）。所有坐标均为该图像素。"}, "assets": {"title-plaque": {"file": "assets/title-plaque.png", "size": [966, 294], "sha256": "92549fe7d7591ccc54c6726b3a3cf1272adf860e8ff52cae547c69a7d7a06d1e", "bytes": 111695, "kind": "provided-normalized", "source": "source/raw/title-plaque.raw.png", "sourceSha256": "cfd578bfc0b7fc8289bdf03cf9331656e7244d9c0668ce64aafd9764556df474", "sourceSize": [1080, 400], "trim": [63, 49, 966, 294], "ops": ["raw: Pillow 原创绘制，3×–4× 超采样后 LANCZOS 下采样到 1×，带透明留白", "artkit normalize: alpha\u003c16 → 0；alpha\u003e=250 → 255；裁到非透明内容 bbox", "无重采样、无调色（归一化后与 raw 的非透明区域 1:1 对应）"], "notes": "原创标题牌：珊瑚横幅 + 米色描边字「猫爪骰子铺」+ 深紫副标胶囊「MEOW DICE SHOP」+ 两侧猫爪徽章、四角星光、硬投影（+12/+16）。标题/副标文字已烘焙，无字体依赖。归一化 966×294，参考图按 1:1 贴入 rect [108/305/966/294]（横幅本体中心在 x=585；rect 中心因星光/投影外延偏右，见 layoutRelations.baked-shadow-centering）。"}, "card-base": {"file": "assets/card-base.png", "size": [814, 1058], "sha256": "f7c099eb5e6b04cdba7a6b21072c9e6a4a37df0b4a72f11ac1844870c59f8241", "bytes": 66514, "kind": "provided-normalized", "source": "source/raw/card-base.raw.png", "sourceSha256": "38121611dfc6daaf428c021a439d06a8c6efeb0121b6ed09e61beedb6ff7085b", "sourceSize": [936, 1196], "trim": [47, 47, 814, 1058], "ops": ["raw: Pillow 原创绘制，3×–4× 超采样后 LANCZOS 下采样到 1×，带透明留白", "artkit normalize: alpha\u003c16 → 0；alpha\u003e=250 → 255；裁到非透明内容 bbox", "无重采样、无调色（归一化后与 raw 的非透明区域 1:1 对应）"], "notes": "原创空卡框：外框 800×1040（珊瑚渐变 + 14px 墨紫描边）+ 米色内页 + 薄荷→天蓝渐变画窗 + 云朵/星光 + 空白米金名牌底板(608×116) + 底部 3 颗金星；含右下硬投影（+12/+16）后归一化为 814×1058。卡名/说明与骰子是分开的节点，不在本图里；1:1 贴入 rect [184/689/814/1058]。"}, "button-primary": {"file": "assets/button-primary.png", "size": [892, 252], "sha256": "f65d35c7b69d0217ef2e5a8de298fc065ab65763f824a03bd021b7764521d864", "bytes": 31503, "kind": "provided-normalized", "source": "source/raw/button-primary.raw.png", "sourceSha256": "223f73bc2256d3f65147bed849174a29a12b504701aba3155209998cd3491f59", "sourceSize": [1016, 376], "trim": [47, 47, 892, 252], "ops": ["raw: Pillow 原创绘制，3×–4× 超采样后 LANCZOS 下采样到 1×，带透明留白", "artkit normalize: alpha\u003c16 → 0；alpha\u003e=250 → 255；裁到非透明内容 bbox", "无重采样、无调色（归一化后与 raw 的非透明区域 1:1 对应）"], "notes": "原创空主按钮底：亮金渐变胶囊（本体 880×236，r=118）+ 14px 墨紫描边 + 顶部高光 + 两端烘焙星点 + 右下硬投影（+10/+14）；无文字。⚠ 参考图显示框 rect [140/1891/900/236] = 900×236，素材归一化自然尺寸 892×252：横向 ×1.009、纵向 ×0.937，显示长宽比素材宽 7.7%（参考图把按钮轻微压扁拉宽）。要 1:1 复现参考图就按 rect 拉伸绘制；要保素材比例则用 892×252 居中并下移文字（见 ISSUE-02）。"}, "coin-paw": {"file": "assets/coin-paw.png", "size": [94, 94], "sha256": "e01bc2f1958c577656da39f9bb6f055e5ee3462b246cc41e419dc9cd9b1d0c60", "bytes": 12021, "kind": "provided-normalized", "source": "source/raw/coin-paw.raw.png", "sourceSha256": "ca137f60578d4cb0b0e782395ba973555214c7b97468fd4faa15080c19ec7327", "sourceSize": [180, 180], "trim": [43, 43, 94, 94], "ops": ["raw: Pillow 原创绘制，3×–4× 超采样后 LANCZOS 下采样到 1×，带透明留白", "artkit normalize: alpha\u003c16 → 0；alpha\u003e=250 → 255；裁到非透明内容 bbox", "无重采样、无调色（归一化后与 raw 的非透明区域 1:1 对应）"], "notes": "原创爪币图标：金色渐变圆币 + 7px 墨紫外描边 + 内圈 + 高光弧 + 深棕猫爪压印；归一化 94×94，在 HUD 余额胶囊内 1:1 显示 rect [820/101/94/94]。"}, "die-tuna": {"file": "assets/die-tuna.png", "size": [350, 375], "sha256": "e79311127a0934d4983439f5f9ecd5fbff81cf10ff65ea91494f6934ae451c98", "bytes": 34082, "kind": "provided-normalized", "source": "source/raw/die-tuna.raw.png", "sourceSha256": "6699cbfc6d49856a24fdcdfc36ac69d8ca0b49c31fee93baa25dc2645c4e4dc0", "sourceSize": [536, 536], "trim": [94, 106, 350, 375], "ops": ["raw: Pillow 原创绘制，3×–4× 超采样后 LANCZOS 下采样到 1×，带透明留白", "artkit normalize: alpha\u003c16 → 0；alpha\u003e=250 → 255；裁到非透明内容 bbox", "无重采样、无调色（归一化后与 raw 的非透明区域 1:1 对应）"], "notes": "原创 3D 骰子贴纸（卡面主视觉）：奶油色正面 + 金色顶面 + 珊瑚右侧面 + 三颗珊瑚色圆点 + 半透明地面软投影；无文字。归一化 350×375，按 1:1 贴入卡面画窗 rect [411/853/350/375]（骰子主体中心放在 (585, 1024)，比画窗几何中心高 4px，地面投影落在下方）。"}}, "layers": [{"id": "scene.base", "type": "shape", "shape": "roundRect", "role": "background", "rect": [0, 0, 1170, 2532], "radius": 0, "fill": "#211744", "notes": "全屏纯色底 #211744（无渐变、无位图、无 previewBackdrop，preview 可直接重画）。"}, {"id": "scene.stage", "type": "shape", "shape": "roundRect", "role": "stage", "rect": [72, 214, 1026, 2144], "radius": 120, "fill": "#2E2263", "stroke": {"color": "#4C3AA3", "width": 6, "align": "inside"}, "notes": "居中的大圆角舞台底板：x 72..1098（宽 1026），y 214..2358（高 2144），r=120，6px 内描边。"}, {"id": "scene.confetti", "type": "group", "role": "confetti", "rect": [38, 300, 1104, 2210], "notes": "14 颗彩纸圆点，散布在舞台外的深色边栏（含底部 2 颗）；纯装饰。", "children": [{"id": "confetti.01", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [44, 330, 26, 26], "radius": 13.0, "fill": "#FFC53D", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.02", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1104, 300, 34, 34], "radius": 17.0, "fill": "#FF6B57", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.03", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1118, 420, 12, 12], "radius": 6.0, "fill": "#37D7B4", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.04", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [38, 690, 16, 16], "radius": 8.0, "fill": "#37D7B4", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.05", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1112, 760, 22, 22], "radius": 11.0, "fill": "#FFC53D", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.06", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [46, 1100, 30, 30], "radius": 15.0, "fill": "#8D7BE0", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.07", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1120, 1420, 16, 16], "radius": 8.0, "fill": "#FF6B57", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.08", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [40, 1680, 22, 22], "radius": 11.0, "fill": "#FFC53D", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.09", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1114, 1900, 28, 28], "radius": 14.0, "fill": "#37D7B4", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.10", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [52, 2190, 16, 16], "radius": 8.0, "fill": "#FF6B57", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.11", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1104, 2280, 22, 22], "radius": 11.0, "fill": "#FFC53D", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.12", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [140, 2488, 12, 12], "radius": 6.0, "fill": "#8D7BE0", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.13", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1030, 2470, 16, 16], "radius": 8.0, "fill": "#FF6B57", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}, {"id": "confetti.14", "type": "shape", "shape": "roundRect", "role": "confetti-dot", "rect": [1010, 2502, 8, 8], "radius": 4.0, "fill": "#37D7B4", "notes": "背景彩纸圆点（舞台外）；真实实装可删或按活动换色。"}]}, {"id": "hud", "type": "group", "role": "top-hud", "rect": [72, 96, 1026, 104], "notes": "顶栏：左=关卡胶囊，右=爪币余额胶囊，同高 104、顶 y=96、中心线 y=148。", "children": [{"id": "hud.level", "type": "group", "role": "level-chip", "rect": [72, 96, 322, 104], "notes": "左上关卡胶囊（示例：第 3 关）。", "children": [{"id": "hud.level.plate", "type": "shape", "shape": "roundRect", "role": "chip-bg", "rect": [72, 96, 322, 104], "radius": 52, "fill": "#3B2C82", "stroke": {"color": "#6A56C9", "width": 5, "align": "inside"}, "notes": "纯色圆角胶囊，无渐变；与右侧余额胶囊同高同圆角。"}, {"id": "hud.level.label", "type": "text", "role": "level-text", "text": "第 3 关", "rect": [147, 123, 172, 50], "textStyle": "levelLabel", "align": "center", "rectSemantics": "ink-bbox (no stroke)", "notes": "示例关卡文案，动态；按胶囊中心居中。"}]}, {"id": "hud.coin", "type": "group", "role": "coin-pill", "rect": [812, 96, 286, 104], "notes": "右上爪币余额胶囊：左图标 + 右数字。", "children": [{"id": "hud.coin.plate", "type": "shape", "shape": "roundRect", "role": "chip-bg", "rect": [812, 96, 286, 104], "radius": 52, "fill": "#35276F", "stroke": {"color": "#6A56C9", "width": 5, "align": "inside"}, "notes": "纯色圆角胶囊；爪币图标与其左内边距 8px、上下各 5px（垂直居中）。"}, {"id": "hud.coin.icon", "type": "image", "role": "currency-icon", "asset": "coin-paw", "rect": [820, 101, 94, 94], "notes": "原创爪币图标（assets/coin-paw.png，94×94 按 1:1 贴入，无拉伸）。"}, {"id": "hud.coin.value", "type": "text", "role": "balance", "text": "1,280", "rect": [932, 122, 149, 51], "textStyle": "coinValue", "align": "center", "rectSemantics": "ink-bbox (no stroke)", "notes": "示例余额 1,280（动态数据，带千分位逗号）；在图标右侧剩余区域居中。"}]}]}, {"id": "title", "type": "image", "role": "brand-title", "asset": "title-plaque", "rect": [108, 305, 966, 294], "notes": "原创标题牌：珊瑚横幅 + 米色字「猫爪骰子铺」+ 深紫副标胶囊「MEOW DICE SHOP」+ 两侧猫爪徽章/星光/硬投影。文字已烘焙进位图，不要另排标题字。1:1 贴入 rect（横幅本体中心 x=585；rect 因右侧/底部星光与投影外延，rect 中心偏右约 6px，不要直接居中 rect）。"}, {"id": "card", "type": "group", "role": "featured-card", "rect": [184, 689, 814, 1058], "notes": "主推骰子卡：卡框 → 骰子贴纸 → 卡名/说明文字；三颗星已烘焙在卡框底部。本体（不含硬投影）x 185..985, y 690..1730；card.base rect 因右侧/底部硬投影与 1px AA 外延，中心比本体右移约 6px。", "children": [{"id": "card.base", "type": "image", "role": "card-frame", "asset": "card-base", "rect": [184, 689, 814, 1058], "notes": "空卡框（含右下硬投影 +12/+16）：珊瑚渐变外框 + 米色内页 + 薄荷→天蓝画窗 + 空白米金名牌 + 3 颗烘焙金星。正文文字/骰子不在图里。"}, {"id": "card.emblem", "type": "image", "role": "card-art", "asset": "die-tuna", "rect": [411, 853, 350, 375], "notes": "原创 3D 骰子贴纸（含地面软投影）；放在画窗内，主体中心比画窗几何中心高 4px（光学居中）。"}, {"id": "card.name", "type": "text", "role": "card-title", "text": "金枪鱼骰", "rect": [395, 1354, 380, 93], "textStyle": "cardName", "align": "center", "rectSemantics": "ink-bbox (no stroke)", "notes": "卡牌名（示例文案，可改）；落在烘焙名牌底板中心。"}, {"id": "card.desc", "type": "text", "role": "card-desc", "text": "掷出 3 个猫爪，奖励翻倍！", "rect": [315, 1494, 540, 47], "textStyle": "cardDesc", "align": "center", "rectSemantics": "ink-bbox (no stroke)", "notes": "效果说明（示例文案，可改）；位于名牌与三颗烘焙星之间。"}]}, {"id": "promo", "type": "text", "role": "promo", "text": "首掷半价 · 只到今天打烊", "rect": [318, 1809, 533, 46], "textStyle": "promoLine", "align": "center", "rectSemantics": "ink-bbox (no stroke)", "notes": "活动提示（示例文案，可改）；卡框与按钮之间居中。"}, {"id": "cta", "type": "group", "role": "primary-cta", "rect": [140, 1891, 900, 236], "notes": "主按钮：空按钮底 + 另画文字。显示框 900×236 与素材自然尺寸有比例差，见 ISSUE-02；cta.bg.rect 因右侧/底部投影外延，rect 中心偏右/下，不要用 rect 中心对齐文字。", "children": [{"id": "cta.bg", "type": "image", "role": "button-bg", "asset": "button-primary", "rect": [140, 1891, 900, 236], "notes": "空按钮底（亮金渐变胶囊 + 右下硬投影 + 两端烘焙星点/高光）；显示框 900×236 是参考图实测框，素材原始比例见 assets.button-primary 与 ISSUE-02。"}, {"id": "cta.label", "type": "text", "role": "button-label", "text": "开 掷！", "rect": [430, 1946, 310, 110], "textStyle": "buttonLabel", "align": "center", "rectSemantics": "ink-bbox (no stroke)", "notes": "按钮文字「开 掷！」（示例文案）；居中于按钮本体，不含硬投影。"}]}, {"id": "footer", "type": "group", "role": "footer", "rect": [326, 2222, 518, 110], "notes": "底部提示文案 + 三步教程步骤点（当前第 1 步）。", "children": [{"id": "footer.hint", "type": "text", "role": "hint", "text": "轻轻一点，掷出今天的幸运骰", "rect": [326, 2222, 518, 41], "textStyle": "footerHint", "align": "center", "rectSemantics": "ink-bbox (no stroke)", "notes": "底部提示（示例文案）。"}, {"id": "footer.steps", "type": "group", "role": "step-indicator", "rect": [527, 2318, 116, 14], "notes": "三个步骤点，中心线 y=2325，整体居中 x=585。", "children": [{"id": "footer.step.1", "type": "shape", "shape": "roundRect", "role": "step-pip", "rect": [527, 2318, 56, 14], "radius": 7, "fill": "#FFC53D", "notes": "步骤点：当前页=金色长条(56×14)，其余=紫色圆点(14×14)；纯装饰，点击逻辑由页面实现。"}, {"id": "footer.step.2", "type": "shape", "shape": "roundRect", "role": "step-pip", "rect": [599, 2318, 14, 14], "radius": 7, "fill": "#7E6BC4", "notes": "步骤点：当前页=金色长条(56×14)，其余=紫色圆点(14×14)；纯装饰，点击逻辑由页面实现。"}, {"id": "footer.step.3", "type": "shape", "shape": "roundRect", "role": "step-pip", "rect": [629, 2318, 14, 14], "radius": 7, "fill": "#7E6BC4", "notes": "步骤点：当前页=金色长条(56×14)，其余=紫色圆点(14×14)；纯装饰，点击逻辑由页面实现。"}]}]}], "layoutRelations": [{"id": "center-spine", "kind": "alignment", "subject": ["title.banner", "card.body", "card.name", "card.desc", "promo", "cta.body", "cta.label", "footer.hint", "footer.steps"], "target": "canvas", "measured": {"canvasCenterX": 585, "focalCenterX": {"title.banner": 585, "card.body": 585, "card.name": 585.0, "card.desc": 585.0, "promo": 584.5, "cta.body": 585.0, "cta.label": 585.0, "footer.hint": 585.0, "footer.steps": 585.0}, "rectCenterX": {"title.rect": 591.0, "card.base.rect": 591.0, "cta.bg.rect": 590.0}, "maxAbsDeltaPx": 0.5}, "statement": "中轴 x=585：标题牌横幅本体、卡框本体（x 185..985）、卡名、说明、活动提示、主按钮本体、按钮文字、底部提示、步骤点组全部水平居中。实测本体/文字中心：标题横幅 585.0、卡框本体 585.0、卡名 585.0、说明 585.0、活动提示 584.5、主按钮本体 585.0、按钮文字 585.0、底部提示 585.0、步骤点 585.0；最大偏差 0.5px（整数落点舍入）。⚠ 三个大素材的 rect 含右下硬投影/AA 外延，rect 几何中心偏右：title=591.0、card.base=591.0、cta.bg=590.0；不要直接用 rect 居中。"}, {"id": "hud-row", "kind": "alignment", "subject": ["hud.level", "hud.coin"], "target": "canvas", "measured": {"levelRect": [72, 96, 322, 104], "coinRect": [812, 96, 286, 104], "topY": [96, 96], "bottomY": [200, 200], "centerY": [148.0, 148.0], "leftMargin": 72, "rightMargin": 72, "levelLabelRect": [147, 123, 172, 50], "levelLabelCenterX": 233.0, "levelChipCenterX": 233.0, "coinIconRect": [820, 101, 94, 94], "coinIconInsetLeft": 8, "coinIconInsetTop": 5, "coinIconInsetBottom": 5, "coinValueRect": [932, 122, 149, 51], "coinValueCenterX": 1006.5, "coinValueLeftGap": 18, "coinValueRightGap": 17}, "statement": "顶栏一行：左关卡胶囊 [72, 96, 322, 104]、右余额胶囊 [812, 96, 286, 104]，同高 104、同顶 y=96、同底 y=200，中心线 y=148.0；左右外边距均 72px（72）。关卡文字墨迹 [147, 123, 172, 50]，中心 x=233.0（胶囊中心 233.0）。爪币图标 94×94 1:1 放于胶囊左上偏移 (8, 5)、下留 5px；余额数字墨迹 [932, 122, 149, 51] 中心 x=1006.5，左距图标 18.0px、右距胶囊边 17.0px。"}, {"id": "card-internals", "kind": "alignment", "subject": ["card.base", "card.emblem", "card.name", "card.desc"], "target": "card", "measured": {"bodyRect": [185, 690, 800, 1040], "artWindowRect": [243, 748, 684, 560], "artWindowCenter": [585.0, 1028.0], "dieRect": [411, 853, 350, 375], "dieVisualCenter": [585, 1024], "dieVisualCenterDeltaY": -4.0, "namePlateRect": [281, 1342, 608, 116], "namePlateCenter": [585.0, 1400.0], "nameRect": [395, 1354, 380, 93], "nameCenter": [585.0, 1400.5], "descRect": [315, 1494, 540, 47], "descCenter": [585.0, 1517.5], "starsCenterY": 1612, "starsCentersX": [491, 585, 679]}, "statement": "卡框本体 800×1040（x 185..985, y 690..1730；card.base.rect = [184, 689, 814, 1058] 含右下硬投影与 AA 外延）。内部全部按本体中轴 x=585 居中：画窗 [243..927, 748..1308]（中心 585, 1028）；骰子贴纸 rect [411, 853, 350, 375]，其主体（不含地面投影）中心 (585,1024)，比画窗中心高 4px（投影在下方，光学居中）；名牌底板 [281..889, 1342..1458] 中心 (585,1400)，卡名墨迹 [395, 1354, 380, 93] 中心 (585.0,1400.5)；说明墨迹 [315, 1494, 540, 47] 中心 (585.0,1517.5)；三颗烘焙金星圆心 x=491/585/679、y=1612。"}, {"id": "cta-alignment", "kind": "alignment", "subject": ["cta.bg", "cta.label"], "target": "cta", "measured": {"bgRect": [140, 1891, 900, 236], "naturalAssetSize": [892, 252], "bodyCenter": [585.0, 2002.4], "rectCenter": [590.0, 2009.0], "labelRect": [430, 1946, 310, 110], "labelCenter": [585.0, 2001.0]}, "statement": "主按钮显示框 cta.bg.rect [140, 1891, 900, 236] = 900×236（素材自然 892×252，被轻微压扁拉宽，见 ISSUE-02）；rect 中心 (590.0,2009.0)，按钮本体（不含右下硬投影）中心 (585.0,2002.4)。文字墨迹 rect [430, 1946, 310, 110] 中心 (585.0,2001.0)，与本体重心偏差 (0.0,-1.4)px。居中文字请按本体中心，不要用 rect 中心。"}, {"id": "vertical-rhythm", "kind": "vertical-rhythm", "subject": "screen", "target": "canvas", "measured": {"hud": [72, 96, 1026, 104], "stage": [72, 214, 1026, 2144], "titleRect": [108, 305, 966, 294], "cardBody": [185, 690, 800, 1040], "cardBaseRect": [184, 689, 814, 1058], "promo": [318, 1809, 533, 46], "ctaRect": [140, 1891, 900, 236], "footerHint": [326, 2222, 518, 41], "footerSteps": [527, 2318, 116, 14], "gaps": {"hudTop_to_canvasTop": 96, "hudBottom_to_stageTop": 14, "hudBottom_to_titleTop": 105, "titleBottom_to_cardTop": 91, "cardBodyBottom_to_promoTop": 79, "cardRectBottom_to_promoTop": 62, "promoBottom_to_ctaTop": 36, "ctaRectBottom_to_hintTop": 95, "hintBottom_to_stepsTop": 55, "stepsBottom_to_stageBottom": 26, "stageBottom_to_canvasBottom": 174}}, "statement": "纵向节奏（ref px，从上到下）：HUD 96–200 → 舞台顶 214 → 标题牌 rect 305–599（距 HUD 105.0；横幅本体顶 y=348）→ 卡框本体 690–1730（间隙 91.0；rect 底 1747）→ 活动提示 1809–1855（距本体 79.0）→ 主按钮 rect 1891–2127（间隙 36.0；本体约 1892–2113）→ 底部提示 2222–2263（距 rect 底 95.0）→ 步骤点 2318–2332（间隙 55.0）。舞台 [72, 214, 1026, 2144]：顶距 HUD 14.0，底距步骤点 26.0，距画布底 174.0；画布顶到 HUD 96.0。"}, {"id": "footer-steps", "kind": "spacing", "subject": ["footer.step.1", "footer.step.2", "footer.step.3"], "target": "footer.steps", "measured": {"stepRects": [[527, 2318, 56, 14], [599, 2318, 14, 14], [629, 2318, 14, 14]], "sizes": [[56, 14], [14, 14], [14, 14]], "gaps": [16, 16], "centerLineY": 2325.0, "groupCenterX": 585.0}, "statement": "三个步骤点同中心线 y=2325：当前页金色长条 56×14（x 527..583），其后两颗圆点 14×14（x 599..613、629..643），间距均 16px；整体 x 527..643，中心 x=585.0。"}, {"id": "baked-shadow-centering", "kind": "pitfall", "subject": ["card.base", "cta.bg", "title"], "target": "implementation", "measured": {"cardBodyCenter": [585, 1210.0], "cardRectCenter": [591.0, 1218.0], "buttonBodyCenter": [585.0, 2002.4], "buttonRectCenter": [590.0, 2009.0], "titleBannerCenter": [585, 441.0], "titleRectCenter": [591.0, 452.0]}, "statement": "硬投影烘焙在素材里并计入归一化 rect：card.base rect 中心 (591.0,1218.0) 比本体中心 (585,1210.0) 右移 6.0、下移 8.0px；cta.bg rect 中心 (590.0,2009.0) 比本体中心 (585.0,2002.4) 右移 5.0、下移 6.6px；title rect 中心 (591.0,452.0) 比横幅本体中心 (585,441.0) 右移 6.0px（右侧星光/投影外延）。排版/居中请用本体几何。"}], "openIssues": [{"id": "ISSUE-01", "severity": "medium", "topic": "字体未随包分发，字形与墨迹依赖系统字体栈", "detail": "合成参考图的文字全部用本机 macOS 系统字体栅格化：中文 = Hiragino Sans GB（W6/W3），数字 = Arial Rounded MT Bold。字体文件不放进仓库（授权与体积原因），assets 里没有 font 素材；preview 在 macOS Chrome 上能命中同名字体，其它平台会回退到 PingFang/微软雅黑/Noto 等，墨迹宽高可能差几 px～十几 px。", "suggestion": "实现时按各 text.rect 的中心与墨迹宽高校准（别假设 CSS line box）；需要跨平台像素级一致时，请自备有授权的字体文件或改用设计交付的字体。"}, {"id": "ISSUE-02", "severity": "medium", "topic": "主按钮显示框与素材自然尺寸比例不一致（示例里故意保留的素材/参考冲突）", "detail": "button-primary 归一化后自然尺寸 892×252，而参考图/本 spec 的显示框 cta.bg.rect = 900×236：横向 ×1.009、纵向 ×0.937，显示长宽比素材宽 7.7%（纵向被压扁）。这是本合成示例为演示 artkit 对「素材/参考冲突」的记录能力而故意保留的设定；其余素材（标题牌、卡框、骰子、爪币）都是 1:1。", "suggestion": "二选一，需要实现方/设计拍板：① 要 1:1 复现参考图 → 按 900×236 绘制并按本 spec 的 cta.label.rect 放文字；② 要保素材比例 → 用自然尺寸 892×252 贴在 rect [144, 1891, 892, 252]，按钮本体中心变为 (585.0,2010.0)，文字垂直中心随之比现在下移 7.6px。不要静默拉伸而不记录。"}, {"id": "ISSUE-03", "severity": "low", "topic": "文案与数值是示例静态数据，需换成真实状态", "detail": "「第 3 关」「1,280」「金枪鱼骰」「掷出 3 个猫爪，奖励翻倍！」「首掷半价 · 只到今天打烊」「开 掷！」「轻轻一点，掷出今天的幸运骰」与步骤点都是合成示例；参考图只展示这一种状态，没有长文案/大数字/无余额等适配稿。", "suggestion": "实装时从游戏状态取数；数字变宽时向左扩展、保持右侧约 20px 内边距；卡名/说明变长时可按墨迹宽缩放或换行，并保持中心对齐；步骤点当前页随教程进度切换。"}, {"id": "ISSUE-04", "severity": "low", "topic": "标题牌/卡框的一部分文字与装饰已烘焙进位图，不利于改文案与本地化", "detail": "title-plaque 烘焙了「猫爪骰子铺」与「MEOW DICE SHOP」；card-base 烘焙了 3 颗金星、名牌底板、画窗云朵/星光与硬投影；button-primary 的星点、高光、描边与硬投影也在位图里。只有关卡标签、余额、卡名、说明、活动提示、按钮文案、底部提示是独立 text 节点。", "suggestion": "本示例保持现状（位图原样贴回即可重建）；若要换品牌名/语言/星级，需让美术按相同画布重出标题牌与卡框，或把烘焙元素拆成独立图层。"}, {"id": "ISSUE-05", "severity": "low", "topic": "preview 重建与参考图为近似，不是像素级一致", "detail": "合成参考图的纯色形状（底、舞台、胶囊、彩纸、步骤点）经 Pillow 3× 超采样后缩小；preview.html 用浏览器 canvas 直接画形状与系统字体，并把 button-primary 从自然尺寸插值拉伸到 900×236；参考图另有 JPEG 压缩噪声。两者肉眼接近但逐像素比较会有抗锯齿/字缘差异。", "suggestion": "把 spec 坐标/尺寸/颜色当作唯一真源；像素验收只对参考图（或实机截图）做，不要用 preview 截图替代参考图；需要量化差异时可再用仓库的 preview QA 脚本。"}], "implementationNotes": ["画布 1170×2532 ref px（390×844 pt @3x）。所有 rect 是参考图像素，[x,y,w,h]，原点左上；720 宽设计 = ref px × 0.615385，pt = ref px ÷ 3。", "按 spec.layers 数组顺序绘制（嵌套 children 也按数组顺序）。背景完全由 3 个 shape 层（纯色底 + 圆角舞台 + 14 颗彩纸圆点）构成，无背景位图、无 previewBackdrop，可直接照画。", "没有设备 chrome（无黑边、刘海、状态栏、微信胶囊、Home 条），也没有实时局内画面；参考图整张就是本页面。", "text 节点全部是另画的活字（关卡标签 / 余额 / 卡名 / 说明 / 活动提示 / 按钮文字 / 底部提示）；title-plaque 里的中英文标题是烘焙的，不要重复排。", "text.rect 是墨迹外框（Pillow alpha bbox，无描边），不是 CSS 行盒。所有 text 节点 align=center，水平居中按 rect 中心；垂直居中按所在本体（胶囊 / 名牌 / 按钮本体）的中心。", "硬投影与 AA 外延会进入归一化 rect：card.base、cta.bg、title 的 rect 中心比本体中心偏右 5–6px（见 layoutRelations.baked-shadow-centering）；贴图用 rect 的 x/y，但居中/对齐用本体几何，不要用 rect 中心。", "button-primary 显示框 900×236 与素材自然尺寸 892×252 不一致（长宽比差 7.7%），见 ISSUE-02，需拍板；其余素材 1:1。", "余额 1,280、关卡 3、卡名与所有文案均为示例数据；实装接真实状态并保留居中/右内边距规则（ISSUE-03）。", "字体不随包分发（系统字体只栅格化进合成图）；按 text.rect 校准，跨平台差异见 ISSUE-01。", "所有图形/配色/文案为本仓库原创合成（见 examples/tools/build_demo.py），无第三方素材；可自由用于本仓库的演示与测试。"], "annotationCrops": [{"name": "annotated-detail.png", "rect": [60, 640, 1050, 1140], "scale": 1.0}]}</script>
+<script>
+(function(){
+'use strict';
+const SPEC = JSON.parse(document.getElementById('specData').textContent);
+const PALETTE = ["#FF8A7A", "#65D6CF", "#FFD166", "#8FA9FF", "#D2A1FF", "#92E6A7", "#FFB86B", "#7FE0FF"];
+const LAYERS = Array.isArray(SPEC.layers) ? SPEC.layers : [];
+const ASSETS = (SPEC.assets && typeof SPEC.assets === 'object' && !Array.isArray(SPEC.assets)) ? SPEC.assets : {};
+const TYPO = (SPEC.typography && typeof SPEC.typography === 'object') ? SPEC.typography : {};
+const ISSUES = Array.isArray(SPEC.openIssues) ? SPEC.openIssues : [];
+function assetUrl(file){
+  return String(file||'').replace(/\\/g,'/').split('/').map(encodeURIComponent).join('/');
+}
+const byId = new Map();
+const flat = [];
+const topIndex = new Map(LAYERS.map((n,i)=>[n.id,i]));
+(function walk(nodes, depth, topId){
+  for (const n of nodes){
+    const t = depth===0 ? n.id : topId;
+    byId.set(n.id, n);
+    flat.push({node:n, depth, topId:t, color:PALETTE[topIndex.get(t)%PALETTE.length]});
+    if (n.children) walk(n.children, depth+1, t);
+  }
+})(LAYERS, 0, null);
+
+const listEl = document.getElementById('list');
+const boxesEl = document.getElementById('boxes');
+const detailEl = document.getElementById('detail');
+let activeId = null;
+
+function pctX(v){return (v/SPEC.coordinateSystem.width*100)+'%';}
+function pctY(v){return (v/SPEC.coordinateSystem.height*100)+'%';}
+
+for (const f of flat){
+  const n=f.node;
+  if (n.id === 'background') continue;
+  const b=document.createElement('div');
+  b.className='box'+(n.type==='group'?' group':'');
+  b.dataset.id=n.id;
+  b.style.left=pctX(n.rect[0]); b.style.top=pctY(n.rect[1]);
+  b.style.width=pctX(n.rect[2]); b.style.height=pctY(n.rect[3]);
+  b.style.setProperty('--c', f.color);
+  const tg=document.createElement('span'); tg.className='tag'; tg.textContent=n.id; b.appendChild(tg);
+  b.addEventListener('mouseenter',()=>{ if(activeId) {} });
+  b.addEventListener('click',(e)=>{ e.stopPropagation(); select(n.id); });
+  boxesEl.appendChild(b);
+
+  const row=document.createElement('button'); row.className='row'; row.dataset.id=n.id;
+  row.style.paddingLeft=(4+f.depth*13)+'px';
+  const dot=document.createElement('span'); dot.className='dot'; dot.style.background=f.color;
+  const nid=document.createElement('span'); nid.className='nid'; nid.textContent=n.id;
+  const tt=document.createElement('span'); tt.className='t'; tt.textContent=n.type;
+  row.append(dot,nid,tt);
+  row.addEventListener('click',()=>select(n.id));
+  listEl.appendChild(row);
+}
+
+function select(id){
+  activeId=id;
+  document.querySelectorAll('.box').forEach(b=>b.classList.toggle('active', b.dataset.id===id));
+  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('active', r.dataset.id===id));
+  const n=byId.get(id);
+  detailEl.textContent=JSON.stringify(n,null,2);
+  document.getElementById('detail').scrollTop=0;
+  const r=document.querySelector('.row[data-id="'+CSS.escape(id)+'"]');
+  if(r) r.scrollIntoView({block:'nearest'});
+}
+document.getElementById('chkBoxes').addEventListener('change',(e)=>{ boxesEl.style.display=e.target.checked?'':'none'; });
+document.getElementById('chkGroups').addEventListener('change',(e)=>{
+  document.querySelectorAll('.box.group').forEach(b=>{ b.style.display=e.target.checked?'':'none'; });
+});
+// hide group boxes by default
+document.querySelectorAll('.box.group').forEach(b=>b.style.display='none');
+
+// issues
+const issueList=document.getElementById('issueList');
+for (const it of ISSUES){
+  if (!it || typeof it !== 'object') continue;
+  const d=document.createElement('div'); d.className='issue '+(it.severity||'');
+  d.innerHTML='<div><span class="id">'+escapeHtml(it.id||'')+'</span><span class="sev">'+escapeHtml(it.severity||'')+'</span> '+escapeHtml(it.topic||'')+'</div>'
+            + '<div class="detail">'+escapeHtml(it.detail||'')+'</div>'
+            + '<div class="detail">→ '+escapeHtml(it.suggestion||'')+'</div>';
+  issueList.appendChild(d);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+// ---------------- rebuild canvas from spec ----------------
+const cv=document.getElementById('rebuilt');
+const ctx=cv.getContext('2d');
+const cache=new Map();
+const imgs=new Map();
+function loadAsset(id){
+  if (cache.has(id)) return cache.get(id);
+  const a=ASSETS[id]||{};
+  const p=new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>{ imgs.set(id,im); res(im); }; im.onerror=()=>rej(new Error('图片加载失败: '+a.file)); im.src=assetUrl(a.file); });
+  cache.set(id,p); return p;
+}
+function rr(x,y,w,h,r){
+  r=Math.max(0,Math.min(r,w/2,h/2));
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function fontString(ts){
+  const fam = ts.fontFamily ? ('"'+ts.fontFamily+'", ') : '';
+  return (ts.fontWeight||700)+' '+(ts.fontSize||40)+'px '+fam+'"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+}
+function paintText(n){
+  const ts=TYPO[n.textStyle]||{};
+  ctx.save();
+  ctx.font=fontString(ts);
+  ctx.textBaseline='alphabetic';
+  ctx.textAlign=n.align||'left';
+  ctx.fillStyle=ts.color||'#000';
+  const x = (n.align==='center') ? n.rect[0]+n.rect[2]/2 : (n.align==='right' ? n.rect[0]+n.rect[2] : n.rect[0]);
+  /* text.rect 是含描边的墨迹外框；有描边时基线要少半个描边宽。 */
+  const halfStroke = ts.strokeColor ? (ts.strokeWidth||0)/2 : 0;
+  const mm = ctx.measureText(n.text);
+  const asc = mm.actualBoundingBoxAscent, desc = mm.actualBoundingBoxDescent;
+  const y = (typeof asc === 'number' && typeof desc === 'number')
+      ? n.rect[1]+n.rect[3]/2 + (asc-desc)/2
+      : n.rect[1]+n.rect[3]-halfStroke;
+  if (ts.strokeColor){ ctx.lineWidth=ts.strokeWidth||4; ctx.strokeStyle=ts.strokeColor; ctx.lineJoin='round'; ctx.strokeText(n.text,x,y); }
+  ctx.fillText(n.text,x,y);
+  ctx.restore();
+}
+function paintNode(n){
+  if (n.opacity != null){ ctx.save(); ctx.globalAlpha = n.opacity; }
+  if (n.type==='group'){ for (const ch of (n.children||[])) paintNode(ch); }
+  else {
+    const [x,y,w,h]=n.rect;
+    if (n.type==='image'){
+      const im=imgs.get(n.asset); if(im) ctx.drawImage(im, x,y,w,h);
+    } else if (n.type==='shape'){
+      const sw=(n.stroke&&n.stroke.width)||0;
+      const rad=Math.max(0,(n.radius||0)-sw/2);
+      rr(x+sw/2, y+sw/2, w-sw, h-sw, rad);
+      if (n.fill){ ctx.fillStyle=n.fill; ctx.fill(); }
+      if (n.stroke){ ctx.lineWidth=sw; ctx.strokeStyle=n.stroke.color; ctx.stroke(); }
+    } else if (n.type==='text'){ paintText(n); }
+  }
+  if (n.opacity != null) ctx.restore();
+}
+function isFontAsset(a){ return /\.(ttf|otf|woff2?)$/i.test(a.file||''); }
+async function drawRebuild(){
+  const state=document.getElementById('rebuildState');
+  try{
+    for (const id of Object.keys(ASSETS)){
+      const a=ASSETS[id];
+      if (isFontAsset(a)){
+        const ff=new FontFace(a.fontFamily||id, 'url('+JSON.stringify(assetUrl(a.file))+')');
+        await ff.load(); document.fonts.add(ff);
+      }
+    }
+    await document.fonts.ready;
+    await Promise.all(Object.keys(ASSETS).filter(id=>!isFontAsset(ASSETS[id])).map(loadAsset));
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,cv.width,cv.height);
+    if (SPEC.previewBackdrop && SPEC.previewBackdrop.asset){
+      const bi = imgs.get(SPEC.previewBackdrop.asset);
+      if (bi){ const br = SPEC.previewBackdrop.rect || [0,0,cv.width,cv.height]; ctx.drawImage(bi, br[0],br[1],br[2],br[3]); }
+    }
+    for (const n of LAYERS) paintNode(n);
+    state.textContent='重建完成（版式/颜色按 spec；字形用系统字体近似）';
+    document.body.dataset.rebuilt='1';
+  }catch(e){ state.textContent='重建失败: '+e.message; console.error(e); }
+}
+drawRebuild();
+})();
+</script>
+</body>
+</html>

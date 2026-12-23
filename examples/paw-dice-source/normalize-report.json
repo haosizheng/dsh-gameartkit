@@ -1,0 +1,147 @@
+{
+  "title-plaque": {
+    "source": "examples/paw-dice-source/raw/title-plaque.raw.png",
+    "output": "examples/paw-dice-spec/assets/title-plaque.png",
+    "sourceFormat": "PNG",
+    "sourceSize": [
+      1080,
+      400
+    ],
+    "alphaRangeBefore": [
+      0,
+      255
+    ],
+    "alphaZeroed": 3235,
+    "alphaRaised": 2887,
+    "trim": [
+      63,
+      49,
+      966,
+      294
+    ],
+    "size": [
+      966,
+      294
+    ],
+    "sha256": "92549fe7d7591ccc54c6726b3a3cf1272adf860e8ff52cae547c69a7d7a06d1e",
+    "bytes": 111695,
+    "rawName": "title-plaque.raw.png",
+    "sourceSha256": "cfd578bfc0b7fc8289bdf03cf9331656e7244d9c0668ce64aafd9764556df474"
+  },
+  "card-base": {
+    "source": "examples/paw-dice-source/raw/card-base.raw.png",
+    "output": "examples/paw-dice-spec/assets/card-base.png",
+    "sourceFormat": "PNG",
+    "sourceSize": [
+      936,
+      1196
+    ],
+    "alphaRangeBefore": [
+      0,
+      255
+    ],
+    "alphaZeroed": 3676,
+    "alphaRaised": 3587,
+    "trim": [
+      47,
+      47,
+      814,
+      1058
+    ],
+    "size": [
+      814,
+      1058
+    ],
+    "sha256": "f7c099eb5e6b04cdba7a6b21072c9e6a4a37df0b4a72f11ac1844870c59f8241",
+    "bytes": 66514,
+    "rawName": "card-base.raw.png",
+    "sourceSha256": "38121611dfc6daaf428c021a439d06a8c6efeb0121b6ed09e61beedb6ff7085b"
+  },
+  "button-primary": {
+    "source": "examples/paw-dice-source/raw/button-primary.raw.png",
+    "output": "examples/paw-dice-spec/assets/button-primary.png",
+    "sourceFormat": "PNG",
+    "sourceSize": [
+      1016,
+      376
+    ],
+    "alphaRangeBefore": [
+      0,
+      255
+    ],
+    "alphaZeroed": 2204,
+    "alphaRaised": 2101,
+    "trim": [
+      47,
+      47,
+      892,
+      252
+    ],
+    "size": [
+      892,
+      252
+    ],
+    "sha256": "f65d35c7b69d0217ef2e5a8de298fc065ab65763f824a03bd021b7764521d864",
+    "bytes": 31503,
+    "rawName": "button-primary.raw.png",
+    "sourceSha256": "223f73bc2256d3f65147bed849174a29a12b504701aba3155209998cd3491f59"
+  },
+  "coin-paw": {
+    "source": "examples/paw-dice-source/raw/coin-paw.raw.png",
+    "output": "examples/paw-dice-spec/assets/coin-paw.png",
+    "sourceFormat": "PNG",
+    "sourceSize": [
+      180,
+      180
+    ],
+    "alphaRangeBefore": [
+      0,
+      255
+    ],
+    "alphaZeroed": 337,
+    "alphaRaised": 301,
+    "trim": [
+      43,
+      43,
+      94,
+      94
+    ],
+    "size": [
+      94,
+      94
+    ],
+    "sha256": "e01bc2f1958c577656da39f9bb6f055e5ee3462b246cc41e419dc9cd9b1d0c60",
+    "bytes": 12021,
+    "rawName": "coin-paw.raw.png",
+    "sourceSha256": "ca137f60578d4cb0b0e782395ba973555214c7b97468fd4faa15080c19ec7327"
+  },
+  "die-tuna": {
+    "source": "examples/paw-dice-source/raw/die-tuna.raw.png",
+    "output": "examples/paw-dice-spec/assets/die-tuna.png",
+    "sourceFormat": "PNG",
+    "sourceSize": [
+      536,
+      536
+    ],
+    "alphaRangeBefore": [
+      0,
+      255
+    ],
+    "alphaZeroed": 1586,
+    "alphaRaised": 1474,
+    "trim": [
+      94,
+      106,
+      350,
+      375
+    ],
+    "size": [
+      350,
+      375
+    ],
+    "sha256": "e79311127a0934d4983439f5f9ecd5fbff81cf10ff65ea91494f6934ae451c98",
+    "bytes": 34082,
+    "rawName": "die-tuna.raw.png",
+    "sourceSha256": "6699cbfc6d49856a24fdcdfc36ac69d8ca0b49c31fee93baa25dc2645c4e4dc0"
+  }
+}

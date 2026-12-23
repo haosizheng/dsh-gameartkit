@@ -1,0 +1,5 @@
+# GameArtKit — Host-only bundle: insert the plugin that registers the bundled
+# `artkit` skill provider (user command `/artkit`).
+- insert:
+    - id: gameartkit
+      name: gameartkit

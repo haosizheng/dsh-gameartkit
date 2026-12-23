@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python ${{ matrix.python-version }} unit tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Python dependencies
+        # GameArtKit base tooling only needs Pillow + numpy. No Playwright,
+        # OpenCV, or network access beyond the package install.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow numpy
+
+      - name: Run Python test suite
+        env:
+          # Deep-mode Chrome smoke tests are environment-dependent; keep CI
+          # deterministic and run only the no-Chrome fallback contracts here.
+          GAMEARTKIT_SKIP_CHROME: "1"
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+  plugin-tests:
+    name: Node 20 plugin manifest tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run plugin test suite
+        run: node --test tests/test_*.mjs

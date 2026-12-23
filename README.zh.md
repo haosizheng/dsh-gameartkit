@@ -8,9 +8,9 @@ GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置�
 
 它**不是**通用 screenshot→HTML 生成器：`preview.html` 是由规格驱动的复核产物，不是新生成的游戏页面。它不替代通用的截图生成代码工具或 design token 提取器，不训练模型。模型负责理解语义与做设计判断；确定性的文件清点、alpha 规范化、本地 Pillow/numpy 像素采样与实测、校验、构建和像素差异计算由工具调用完成。
 
-![合成示例 paw-dice 的规格驱动预览](examples/screenshots/paw-dice-preview.png)
+![合成 Moss & Moth 的盲测 A/B：参考图、不带 GameArtKit 的实现、使用 /gameartkit 的实现](docs/preview.png)
 
-*上图为仓库内 100% 合成的 `paw-dice` 示例：左侧参考图与标注框，右侧按 `spec.json` 重建的 Canvas 预览。示例、截图与测试位于 git 仓库中，不打进 npm 插件 tarball。详见 [examples/README.md](examples/README.md)。*
+*上图：全新合成的 `Moss & Moth — Night Apothecary` 目标上的独立 A/B。左侧是 1170×2532 参考图；中间与右侧是互不共享会话的两个全新 DSH 会话，在同五张 raw 素材、同一份任务下分别「不带 GameArtKit」与「使用 `/gameartkit`」得到的实现。两份结果都接近参考图；这是单轮对照，不是统计基准。[方法、数值与局限](examples/ab-moss-and-moth/README.md)。原先的 `paw-dice` 规格重建示例仍保留在 [examples/README.md](examples/README.md)。*
 
 ## 它做什么
 

@@ -2,7 +2,7 @@
 
 GameArtKit is a Host-only DeepSeek Harness plugin bundle. It registers the bundled **gameartkit** skill, so the skill is available to the model and as the user command `/gameartkit` in DeepSeek Harness sessions. It adds no separate page, tool, or network service.
 
-![GameArtKit's synthetic paw-dice example: annotated reference screenshot beside the spec-driven preview](preview.png)
+![Isolated A/B on the synthetic Moss & Moth fixture: the reference, a build without GameArtKit, and a build with /gameartkit](preview.png)
 
 ## What it does
 

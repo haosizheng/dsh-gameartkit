@@ -8,6 +8,7 @@ This is the first public preview. The package is **not yet published on npm**; i
 
 ### Added
 
+- **Isolated A/B README showcase** under `examples/ab-moss-and-moth/`: a new synthetic `Moss & Moth — Night Apothecary` reference and five raw assets, the exact shared brief and screenshot helper, and two final 1170×2532 builds made by separate fresh sessions (one without GameArtKit, one using `/gameartkit`). Includes objective pixel metrics and caveats: the single run was close and did not favour the treatment on whole-frame MAE. The `paw-dice` spec-rebuild example remains.
 - **DeepSeek Harness Host plugin bundle** named `dsh-gameartkit`, declaring `engines.dsh: ^0.3.0-rc.4` and `engines.node: >=20`. It has no runtime npm dependencies and adds no Client UI, tool, service, or network call. `index.js` registers one bundled skill provider (`dsh-gameartkit`) through `ctx.skills.registerProvider`; `cordis.patch.yml` inserts the Host row, and locale/icon/detail metadata is included for DSH.
 - **Bundled `gameartkit` skill**, available to the model and as the user command `/gameartkit`. It covers:
   - `处理 <assets-folder>` — inspect and measure a reference screenshot plus split art into an `<assets-folder>-spec/` package without changing project code;

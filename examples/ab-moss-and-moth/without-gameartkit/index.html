@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Moss &amp; Moth — Night Apothecary</title>
+<style>
+  :root{
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"Avenir Next","Avenir","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --ink:#123c32;
+    --cream:#f6efd8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:#030d0c;}
+  body{display:block;margin:0;min-width:0;font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;overflow-x:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  img{display:block;-webkit-user-drag:none}
+
+  /* ---------- phone frame ---------- */
+  .phone{
+    position:relative;width:390px;height:844px;overflow:hidden;flex:none;
+    background:
+      radial-gradient(ellipse 58% 25.5% at 50% 23.6%, rgba(31,58,50,.98) 0%, rgba(24,50,44,.82) 32%, rgba(14,37,33,.44) 62%, rgba(8,26,23,0) 100%),
+      radial-gradient(ellipse 58% 9% at 50% 94%, rgba(11,28,24,.38) 0%, rgba(8,23,21,0) 100%),
+      linear-gradient(180deg,#020c0e 0%,#031112 8%,#041516 15%,#071e1d 21%,#0b2421 29%,#0d2723 37%,#0e2622 45%,#0c2420 53%,#091f1c 62%,#061917 72%,#051513 80%,#041110 87%,#030d0c 92%,#010a09 100%);
+    isolation:isolate;
+  }
+  .scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 104% 80% at 50% 43%, rgba(0,0,0,0) 48%, rgba(0,6,6,.52) 100%);}
+
+  /* ---------- top bar ---------- */
+  .badge{position:absolute;left:21.7px;top:24.3px;width:29.4px;height:29.4px;border-radius:50%;
+    background:radial-gradient(circle at 45% 35%,#173d36 0%,#102e29 70%,#0d2824 100%);
+    border:1px solid rgba(158,188,158,.52);
+    box-shadow:0 0 0 1.5px rgba(6,22,20,.55), 0 3px 7px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center;z-index:3}
+  .badge::before{content:"";position:absolute;inset:3.2px;border-radius:50%;border:1px solid rgba(158,188,158,.33)}
+  .badge svg{width:16px;height:16px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+  .day-info{position:absolute;left:59.0px;top:29.2px;z-index:3}
+  .day-info .day{font-size:10.3px;line-height:10px;font-weight:700;letter-spacing:.035em;color:#f7f1df;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+  .day-info .place{margin-top:4.4px;font-size:7.05px;line-height:8px;font-weight:500;letter-spacing:.012em;color:#c5cebc}
+
+  .wallet{position:absolute;left:278.5px;top:22px;width:88px;height:31.2px;border-radius:16px;z-index:4;
+    background:linear-gradient(180deg,#13322d 0%,#0f2a26 55%,#0c2421 100%);
+    border:1px solid rgba(150,182,157,.46);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 3px 7px rgba(0,0,0,.35);
+    text-align:left;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+  .wallet:hover{transform:translateY(-1px);border-color:rgba(190,215,180,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 10px rgba(0,0,0,.4)}
+  .wallet:active{transform:translateY(1px) scale(.985)}
+  .wallet img{position:absolute;left:3.9px;top:5.4px;width:26.4px;height:26.4px;pointer-events:none}
+  .wallet .amount{position:absolute;right:10.8px;top:3px;height:31px;line-height:31px;font-size:12.9px;font-weight:700;letter-spacing:.012em;color:#fbf1d8}
+
+  /* ---------- hero ---------- */
+  .wordmark{position:absolute;left:50.67px;top:58px;width:288.76px;height:95.24px;z-index:2;pointer-events:none;user-select:none}
+
+  .order-head{position:absolute;left:0;top:176.7px;width:100%;height:8px;z-index:2;pointer-events:none}
+  .order-head .oh-text{position:absolute;left:0;right:0;top:-.25px;text-align:center;font-size:8.45px;line-height:8px;font-weight:600;letter-spacing:.188em;text-indent:.19em;color:#e9e2cb;white-space:nowrap}
+  .oh-line{position:absolute;top:3.1px;height:.7px;background:linear-gradient(90deg,rgba(214,214,178,.08),rgba(214,214,178,.6));border-radius:1px}
+  .oh-line.l{left:78.3px;width:36.7px}
+  .oh-line.r{left:275px;width:36.7px;background:linear-gradient(270deg,rgba(214,214,178,.08),rgba(214,214,178,.6))}
+  .oh-star{position:absolute;display:block}
+  .oh-star.gold{color:#d5b46c}
+  .oh-star.pale{color:#dfe0c2}
+
+  /* ---------- order card ---------- */
+  .card-art{position:absolute;left:-46.58px;top:137.21px;width:482.77px;height:565.53px;z-index:3;pointer-events:none;user-select:none;max-width:none}
+  .card-ui{position:absolute;inset:0;z-index:4;pointer-events:none}
+  .card-ui button,.card-ui a{pointer-events:auto}
+
+  .order-pill{position:absolute;left:59.3px;top:233.3px;width:71.8px;height:15.7px;border-radius:8px;
+    background:linear-gradient(180deg,#ebe1c8 0%,#e7dcc0 100%);
+    border:1px solid rgba(183,160,116,.55);
+    box-shadow:inset 0 1px 0 rgba(255,250,235,.45), 0 1px 1px rgba(90,70,35,.08);
+    display:flex;align-items:center;padding-left:7.4px;gap:2.4px;pointer-events:auto;cursor:default}
+  .order-pill svg{width:7.4px;height:7.4px;flex:none;display:block}
+  .order-pill span{font-size:7.05px;font-weight:700;letter-spacing:.02em;color:#1c463d;line-height:1;white-space:nowrap;transform:translate(3.1px,.8px)}
+  .due-label{position:absolute;left:0;right:59.2px;top:238.15px;text-align:right;font-size:7.15px;line-height:8px;font-weight:600;letter-spacing:.05em;color:#6c6450;white-space:nowrap}
+  .jar{position:absolute;left:136.33px;top:250px;width:116.07px;height:149.46px;pointer-events:none;user-select:none}
+
+  .card-title{position:absolute;left:0;right:0;top:417.0px;text-align:center;font-family:var(--serif);font-weight:700;font-size:21px;line-height:22px;letter-spacing:.021em;color:#123c32;white-space:nowrap}
+  .card-sub{position:absolute;left:0;right:0;top:439.4px;text-align:center;font-family:var(--sans);font-weight:500;font-size:8.25px;line-height:10px;letter-spacing:.022em;color:#64755f;white-space:nowrap}
+
+  .orn-divider{position:absolute;left:70px;top:447.6px;width:250px;height:8px;display:flex;align-items:center;gap:5.4px}
+  .orn-divider .dline{flex:1;height:.65px;border-radius:1px;background:linear-gradient(90deg,rgba(170,154,116,0) 0%,rgba(170,154,116,.62) 18%,rgba(170,154,116,.62) 100%)}
+  .orn-divider .dline.rev{background:linear-gradient(270deg,rgba(170,154,116,0) 0%,rgba(170,154,116,.62) 18%,rgba(170,154,116,.62) 100%)}
+  .orn-divider .dot{width:2.3px;height:2.3px;border-radius:50%;background:#b9a98a;opacity:.75;flex:none}
+  .orn-divider .spark{width:7.5px;height:7.5px;color:#c39d58;flex:none;display:block}
+
+  .pills{position:absolute;left:59.4px;top:468.3px;width:272px;height:25px}
+  .pill{position:absolute;top:0;height:25px;border-radius:12.5px;display:flex;align-items:center;
+    background:linear-gradient(180deg,rgba(233,223,197,.96) 0%,rgba(231,221,195,.96) 100%);
+    border:1px solid rgba(203,185,150,.85);
+    box-shadow:0 1px 1px rgba(105,85,45,.07);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;cursor:default}
+  .pill:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,250,238,.6),0 2px 4px rgba(70,55,25,.14);border-color:rgba(180,155,108,.9)}
+  .pill:active{transform:translateY(.5px)}
+  .pill.p1{left:0;width:83.9px;padding-left:4.6px}
+  .pill.p2{left:89.7px;width:87.9px;padding-left:4.6px}
+  .pill.p3{left:180.6px;width:90.9px;padding-left:4.4px}
+  .pill .ic{width:14.5px;height:14.5px;border-radius:50%;background:radial-gradient(circle at 42% 35%,#dde3ce 0%,#d2dac4 100%);display:flex;align-items:center;justify-content:center;flex:none}
+  .pill .ic,.pill .name,.pill .mult{position:relative;top:1.2px}
+  .pill .ic svg{display:block}
+  .pill .name{font-size:7.85px;font-weight:600;letter-spacing:.003em;color:#1c463e;margin-left:4.1px;line-height:1;white-space:nowrap}
+  .pill.p3 .name{margin-left:6.9px}
+  .pill .mult{margin-left:auto;padding-right:3.8px;font-size:7.75px;font-weight:700;letter-spacing:.005em;color:#8f672e;line-height:1;white-space:nowrap}
+  .pill.p2 .mult{padding-right:4.4px}
+  .pill.p3 .mult{padding-right:4.3px}
+
+  .reward{position:absolute;left:59.6px;top:504px;width:270.5px;height:42.3px;border-radius:12.8px;
+    background:linear-gradient(180deg,#21443c 0%,#1e3f38 48%,#1b3a34 100%);
+    box-shadow:inset 0 1px 0 rgba(210,230,205,.09), 0 2px 3px rgba(50,35,15,.22), 0 1px 0 rgba(255,250,230,.3)}
+  .reward .coin{position:absolute;left:2.2px;top:3.2px;width:33.6px;height:33.6px;pointer-events:none}
+  .reward .rw-label{position:absolute;left:36.4px;top:5.4px;font-size:5.8px;line-height:5px;font-weight:700;letter-spacing:.094em;color:#b3cdbb;white-space:nowrap}
+  .reward .rw-num{position:absolute;left:38.2px;top:15.25px;font-size:15.35px;line-height:13px;font-weight:700;letter-spacing:.005em;color:#f8df90;white-space:nowrap;text-shadow:0 1px 0 rgba(90,55,10,.3)}
+  .reward .rw-unit{position:absolute;left:64.2px;top:19.6px;font-size:10.8px;line-height:11px;font-weight:500;letter-spacing:.004em;color:#f3ead2;white-space:nowrap}
+  .reward .vdiv{position:absolute;left:114.4px;top:7.6px;width:.7px;height:28px;background:linear-gradient(180deg,rgba(185,205,180,.15),rgba(185,205,180,.55) 25%,rgba(185,205,180,.55) 75%,rgba(185,205,180,.15))}
+  .reward .rw-title{position:absolute;left:123.1px;top:10.45px;font-family:var(--serif);font-weight:700;font-size:9.6px;line-height:11px;letter-spacing:.004em;color:#f7f0db;white-space:nowrap}
+  .reward .rw-sub{position:absolute;left:123.3px;top:25.5px;font-size:7.35px;line-height:9px;font-weight:400;letter-spacing:.004em;color:#c1d3c5;white-space:nowrap}
+
+  .tagline{position:absolute;left:0;right:0;top:572.2px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:10.6px;line-height:12px;letter-spacing:.006em;color:#7c7d69;white-space:nowrap}
+  .sprig{position:absolute;left:181.5px;top:586.3px;width:27px;height:14px;display:block}
+
+  /* ---------- CTA + links ---------- */
+  .cta{position:absolute;left:21.67px;top:619.33px;width:346.67px;height:97.07px;z-index:5;border-radius:44px;
+    transition:transform .16s ease, filter .16s ease;outline:none;-webkit-tap-highlight-color:transparent}
+  .cta img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+  .cta .cta-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8.1px;transform:translate(-.45px,-3.8px);
+    font-family:var(--sans);font-weight:800;font-size:13.6px;line-height:1;letter-spacing:.004em;color:#2c1f0d;
+    text-shadow:0 1.2px 1.2px rgba(62,34,5,.38);white-space:nowrap}
+  .cta .cta-inner svg{width:11.4px;height:9.6px;display:block;margin-top:1.2px;filter:drop-shadow(0 1px 1px rgba(62,34,5,.25))}
+  .cta:hover{transform:translateY(-1.5px);filter:brightness(1.035) saturate(1.03)}
+  .cta:active{transform:translateY(1.2px) scale(.994);filter:brightness(.975)}
+  .cta:focus-visible{box-shadow:0 0 0 2px #0a201d, 0 0 0 4px #f6e3a3}
+  .peek-wrap{position:absolute;left:0;right:0;top:709.5px;z-index:5;display:flex;justify-content:center}
+  .peek{display:inline-flex;align-items:center;gap:3.6px;padding:0 0 2.3px;font-size:8.25px;line-height:11px;font-weight:600;letter-spacing:.016em;color:#f3eedf;text-decoration:none;
+    border-bottom:1px solid rgba(208,218,190,.42);transition:color .15s ease,border-color .15s ease,transform .15s ease;border-radius:2px}
+  .peek svg{width:9.2px;height:8.1px;display:block;transition:transform .18s ease}
+  .peek:hover{color:#fffdf2;border-bottom-color:rgba(240,232,190,.85)}
+  .peek:hover svg{transform:translateX(2.2px)}
+  .peek:active{transform:translateY(1px);opacity:.85}
+  .peek:focus-visible{outline:2px solid #f6e3a3;outline-offset:4px}
+  .batch-status{position:absolute;left:0;right:0;top:739.25px;z-index:4;text-align:center;font-size:5.5px;line-height:6px;font-weight:700;letter-spacing:.205em;color:#a7b5a3;white-space:nowrap;text-indent:.205em;pointer-events:none}
+
+  /* ---------- bottom navigation ---------- */
+  .tabbar{position:absolute;left:26px;top:764.4px;width:337.9px;height:60.3px;border-radius:22px;z-index:6;
+    background:linear-gradient(180deg,#0b2320 0%,#0a201d 38%,#081b19 100%);
+    border:1px solid rgba(112,150,130,.38);
+    box-shadow:0 6px 14px rgba(0,0,0,.5), inset 0 1px 0 rgba(205,230,205,.09), inset 0 -1px 0 rgba(0,0,0,.35)}
+  .tab{position:absolute;border-radius:15px;outline:none;transition:background .16s ease, transform .16s ease, box-shadow .16s ease;-webkit-tap-highlight-color:transparent}
+  .tab .ticon{position:absolute;left:50%;transform:translateX(-50%);display:block;pointer-events:none}
+  .tab .tlabel{position:absolute;left:0;right:0;text-align:center;font-size:7.25px;line-height:8px;font-weight:600;letter-spacing:.012em;white-space:nowrap;pointer-events:none}
+  .tab.active{left:10.6px;top:6.4px;width:87px;height:47.7px;
+    background:linear-gradient(180deg,#2c5b4d 0%,#265043 48%,#234a3e 100%);
+    border:1px solid rgba(132,170,144,.4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 2px 5px rgba(0,0,0,.28)}
+  .tab.active .ticon{top:8.4px;width:12.4px;height:12.4px}
+  .tab.active .tlabel{top:29.7px;margin-left:-1.3px;color:#f8f2dd}
+  .tab.active .dot{position:absolute;left:50%;top:45.1px;width:7.2px;height:1.5px;margin-left:-4.3px;border-radius:2px;background:linear-gradient(90deg,#b08b52,#d1ae6f,#b08b52);box-shadow:0 0 2px rgba(210,170,95,.4)}
+  .tab.idle{top:0;height:100%;border-radius:16px}
+  .tab.idle.shelf{left:125.7px;width:85px}
+  .tab.idle.ledger{left:240.7px;width:85px}
+  .tab.idle .ticon{top:15.7px;color:#b8c9b8}
+  .tab.idle.shelf .ticon{width:12px;height:12px}
+  .tab.idle.ledger .ticon{top:15.9px;width:11.6px;height:11.6px}
+  .tab.idle .tlabel{top:36.8px;color:#a6bcae}
+  .tab.idle:hover{background:rgba(120,165,142,.08)}
+  .tab.idle:hover .tlabel{color:#e9e4cd}
+  .tab.idle:hover .ticon{color:#e3e3cb}
+  .tab.idle:active{transform:scale(.97)}
+  .tab.active:hover{filter:brightness(1.06)}
+  .tab.active:active{transform:scale(.985)}
+  .tab.active:focus-visible,.tab.idle:focus-visible{box-shadow:0 0 0 2px #f6e3a3}
+  .wallet:focus-visible{outline:2px solid #f6e3a3;outline-offset:2px}
+
+  .phone{margin:0}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="phone" role="application" aria-label="Moss &amp; Moth — Night Apothecary, tonight's order">
+
+  <!-- hand-built decorative backdrop: vines, leaves, stars and paper grain -->
+  <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="lgA" x1="0" y1="0" x2="0" y2="-64" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#132f2a"/><stop offset=".55" stop-color="#1a3c34"/><stop offset="1" stop-color="#21463c"/>
+      </linearGradient>
+      <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="-64" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0f2925"/><stop offset=".6" stop-color="#16362f"/><stop offset="1" stop-color="#1c3e36"/>
+      </linearGradient>
+      <g id="leafA">
+        <path d="M0,0 C-21,-14 -27,-43 -1,-64 C23,-47 24,-19 0,0Z" fill="url(#lgA)"/>
+        <path d="M0,-5 C2,-22 -1,-39 -1,-56" fill="none" stroke="#8ab198" stroke-opacity=".22" stroke-width="1.6"/>
+      </g>
+      <g id="leafB">
+        <path d="M0,0 C-23,-15 -27,-42 -1,-64 C25,-49 25,-18 0,0Z" fill="url(#lgB)"/>
+        <path d="M0,-5 C2,-22 -1,-39 -1,-56" fill="none" stroke="#7ca28c" stroke-opacity=".18" stroke-width="1.5"/>
+      </g>
+      <path id="star4" d="M0,-10 C1.1,-3.3 3.3,-1.1 10,0 C3.3,1.1 1.1,3.3 0,10 C-1.1,3.3 -3.3,1.1 -10,0 C-3.3,-1.1 -1.1,-3.3 0,-10Z"/>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e6d7a0" stop-opacity=".22"/><stop offset="1" stop-color="#e6d7a0" stop-opacity="0"/></radialGradient>
+      <filter id="grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" seed="7" stitchTiles="stitch" result="n"/>
+        <feColorMatrix in="n" type="saturate" values="0"/>
+      </filter>
+    </defs>
+
+    <!-- faint celestial arcs behind the crest -->
+    <g fill="none" stroke="#9ab8a2" stroke-opacity=".15">
+      <circle cx="195" cy="139" r="129" stroke-width=".8"/>
+      <circle cx="195" cy="146" r="121" stroke-width=".55" stroke-opacity=".1"/>
+    </g>
+    <circle cx="195" cy="10" r="1.1" fill="#88a693" opacity=".35"/>
+
+    <!-- ===== foliage, top-left bank ===== -->
+    <g stroke="#183c34" stroke-width="2.2" fill="none" stroke-linecap="round">
+      <path d="M13,27 C22,55 34,88 49,121 C57,137 67,148 77,159"/>
+      <path d="M4,85 C8,108 15,128 27,147"/>
+    </g>
+    <use href="#leafA" transform="translate(15,36) rotate(-58) scale(.27)"/>
+    <use href="#leafB" transform="translate(20,50) rotate(64) scale(.3)"/>
+    <use href="#leafA" transform="translate(24,66) rotate(-72) scale(.27)"/>
+    <use href="#leafB" transform="translate(29,80) rotate(72) scale(.3)"/>
+    <use href="#leafA" transform="translate(36,96) rotate(-52) scale(.26)"/>
+    <use href="#leafB" transform="translate(41,108) rotate(67) scale(.3)"/>
+    <use href="#leafA" transform="translate(51,124) rotate(-46) scale(.28)"/>
+    <use href="#leafB" transform="translate(61,138) rotate(52) scale(.28)"/>
+    <use href="#leafB" transform="translate(10,102) rotate(-78) scale(.25)"/>
+    <use href="#leafA" transform="translate(17,122) rotate(55) scale(.27)"/>
+
+    <!-- ===== foliage, top-right bank ===== -->
+    <g stroke="#183c34" stroke-width="2.2" fill="none" stroke-linecap="round">
+      <path d="M377,27 C368,55 356,88 341,121 C333,137 323,148 313,159"/>
+      <path d="M386,85 C382,108 375,128 363,147"/>
+    </g>
+    <use href="#leafA" transform="translate(375,36) rotate(58) scale(.27)"/>
+    <use href="#leafB" transform="translate(370,50) rotate(-64) scale(.3)"/>
+    <use href="#leafA" transform="translate(366,66) rotate(72) scale(.27)"/>
+    <use href="#leafB" transform="translate(361,80) rotate(-72) scale(.3)"/>
+    <use href="#leafA" transform="translate(354,96) rotate(52) scale(.26)"/>
+    <use href="#leafB" transform="translate(349,108) rotate(-67) scale(.3)"/>
+    <use href="#leafA" transform="translate(339,124) rotate(46) scale(.28)"/>
+    <use href="#leafB" transform="translate(329,138) rotate(-52) scale(.28)"/>
+    <use href="#leafB" transform="translate(380,102) rotate(78) scale(.25)"/>
+    <use href="#leafA" transform="translate(373,122) rotate(-55) scale(.27)"/>
+    <use href="#leafA" transform="translate(388,64) rotate(74) scale(.25)"/>
+
+    <!-- ===== mid-left vine ===== -->
+    <g stroke="#193f36" stroke-width="2.3" fill="none" stroke-linecap="round">
+      <path d="M45,250 C38,288 32,326 27,362 C22,402 17,442 13,480 C11,496 9,508 8,521"/>
+      <path d="M44,263 C47,260 50,258 54,255"/>
+    </g>
+    <use href="#leafA" transform="translate(42,258) rotate(-62) scale(.3)"/>
+    <use href="#leafB" transform="translate(41,277) rotate(74) scale(.33)"/>
+    <use href="#leafA" transform="translate(36,300) rotate(-72) scale(.29)"/>
+    <use href="#leafB" transform="translate(33,325) rotate(78) scale(.34)"/>
+    <use href="#leafA" transform="translate(30,348) rotate(-76) scale(.3)"/>
+    <use href="#leafB" transform="translate(26,372) rotate(76) scale(.34)"/>
+    <use href="#leafA" transform="translate(23,397) rotate(-80) scale(.3)"/>
+    <use href="#leafB" transform="translate(18,424) rotate(80) scale(.36)"/>
+    <use href="#leafA" transform="translate(15,449) rotate(-82) scale(.29)"/>
+    <use href="#leafB" transform="translate(11,476) rotate(76) scale(.33)"/>
+    <use href="#leafA" transform="translate(8,502) rotate(-70) scale(.28)"/>
+
+    <!-- ===== mid-right vine ===== -->
+    <g stroke="#193f36" stroke-width="2.3" fill="none" stroke-linecap="round">
+      <path d="M386,363 C383,390 377,416 371,442 C365,470 359,496 351,524 C349,530 347,536 345,541"/>
+    </g>
+    <use href="#leafA" transform="translate(384,374) rotate(78) scale(.3)"/>
+    <use href="#leafB" transform="translate(380,397) rotate(-74) scale(.3)"/>
+    <use href="#leafA" transform="translate(375,425) rotate(76) scale(.34)"/>
+    <use href="#leafB" transform="translate(368,452) rotate(-78) scale(.3)"/>
+    <use href="#leafA" transform="translate(361,480) rotate(76) scale(.35)"/>
+    <use href="#leafB" transform="translate(353,507) rotate(-76) scale(.3)"/>
+    <use href="#leafA" transform="translate(347,527) rotate(60) scale(.3)"/>
+
+    <!-- ===== bottom-left sprig (in front of backdrop, behind tab bar) ===== -->
+    <g stroke="#1a4238" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M18,842 C28,812 40,786 55,765 C65,751 73,742 81,734"/>
+      <path d="M3,840 C6,822 11,806 19,789"/>
+    </g>
+    <use href="#leafA" transform="translate(49,771) rotate(-34) scale(.4)"/>
+    <use href="#leafA" transform="translate(58,762) rotate(-66) scale(.34)"/>
+    <use href="#leafA" transform="translate(78,737) rotate(-18) scale(.26)"/>
+    <use href="#leafB" transform="translate(42,790) rotate(-104) scale(.34)"/>
+    <use href="#leafA" transform="translate(32,806) rotate(-86) scale(.31)"/>
+    <use href="#leafB" transform="translate(24,821) rotate(-118) scale(.28)"/>
+    <use href="#leafA" transform="translate(17,797) rotate(-70) scale(.3)"/>
+    <use href="#leafB" transform="translate(11,811) rotate(-102) scale(.28)"/>
+    <use href="#leafA" transform="translate(8,825) rotate(-56) scale(.3)"/>
+
+    <!-- ===== bottom-right sprig ===== -->
+    <g stroke="#1a4238" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M372,842 C367,817 358,794 346,774 C337,760 325,746 313,736"/>
+      <path d="M387,840 C384,822 380,806 372,789"/>
+    </g>
+    <use href="#leafA" transform="translate(313,738) rotate(-27) scale(.36)"/>
+    <use href="#leafA" transform="translate(336,764) rotate(66) scale(.36)"/>
+    <use href="#leafB" transform="translate(348,775) rotate(74) scale(.38)"/>
+    <use href="#leafA" transform="translate(371,790) rotate(64) scale(.32)"/>
+    <use href="#leafB" transform="translate(358,800) rotate(-56) scale(.3)"/>
+    <use href="#leafA" transform="translate(365,812) rotate(72) scale(.34)"/>
+    <use href="#leafB" transform="translate(379,802) rotate(108) scale(.29)"/>
+    <use href="#leafA" transform="translate(383,822) rotate(66) scale(.3)"/>
+
+    <!-- sparkles + drifting pollen -->
+    <g fill="#dcc68a" opacity=".82">
+      <use href="#star4" transform="translate(144,49.3) scale(.34)" opacity=".9"/>
+      <use href="#star4" transform="translate(243.7,17.3) scale(.2)" opacity=".7"/>
+      <use href="#star4" transform="translate(135.7,72) scale(.3)" opacity=".75"/>
+      <use href="#star4" transform="translate(163.3,74) scale(.24)" opacity=".55"/>
+      <use href="#star4" transform="translate(261,68.3) scale(.26)" opacity=".7"/>
+      <use href="#star4" transform="translate(345.7,104) scale(.46)" opacity=".95"/>
+      <use href="#star4" transform="translate(102.3,131.7) scale(.4)" opacity=".8"/>
+      <use href="#star4" transform="translate(280.3,144) scale(.3)" opacity=".55"/>
+      <use href="#star4" transform="translate(294.7,163) scale(.32)" opacity=".7"/>
+      <use href="#star4" transform="translate(25.3,225) scale(.5)" opacity=".9"/>
+      <use href="#star4" transform="translate(25.3,270.7) scale(.26)" opacity=".6"/>
+      <use href="#star4" transform="translate(363.3,226.3) scale(.34)" opacity=".85"/>
+      <use href="#star4" transform="translate(365.5,310) scale(.3)" opacity=".75"/>
+      <use href="#star4" transform="translate(365,455) scale(.46)" opacity=".9"/>
+      <use href="#star4" transform="translate(26,703.3) scale(.4)" opacity=".8"/>
+      <use href="#star4" transform="translate(10.7,713.3) scale(.3)" opacity=".75"/>
+      <use href="#star4" transform="translate(36.7,746.7) scale(.36)" opacity=".85"/>
+      <use href="#star4" transform="translate(80.2,738.6) scale(.3)" opacity=".85"/>
+      <use href="#star4" transform="translate(213.3,748.3) scale(.36)" opacity=".8"/>
+      <use href="#star4" transform="translate(344.7,703.3) scale(.36)" opacity=".8"/>
+      <use href="#star4" transform="translate(318.3,735.8) scale(.3)" opacity=".85"/>
+      <use href="#star4" transform="translate(384,711.7) scale(.3)" opacity=".7"/>
+      <use href="#star4" transform="translate(301.7,806.7) scale(.3)" opacity=".8"/>
+      <use href="#star4" transform="translate(373.3,800.3) scale(.3)" opacity=".75"/>
+      <use href="#star4" transform="translate(25.5,199.3) scale(.24)" opacity=".6"/>
+      <use href="#star4" transform="translate(372,756) scale(.26)" opacity=".6"/>
+    </g>
+    <g fill="#e3d8ac">
+      <use href="#star4" transform="translate(70,180) scale(.34)" opacity=".85" fill="#caa45d"/>
+      <use href="#star4" transform="translate(320,180) scale(.34)" opacity=".9" fill="#caa45d"/>
+      <use href="#star4" transform="translate(270,180.3) scale(.36)" opacity=".3"/>
+      <use href="#star4" transform="translate(39.8,607.5) scale(.3)" fill="#e0ce93"/>
+      <circle cx="253" cy="19" r="1" opacity=".45"/><circle cx="189.3" cy="10.3" r="1.1" opacity=".4"/>
+      <circle cx="103.3" cy="145.7" r=".9" opacity=".5"/><circle cx="294.7" cy="195" r=".8" opacity=".35"/>
+      <circle cx="26" cy="251" r="1" opacity=".35"/><circle cx="28.7" cy="315" r="1.1" opacity=".4"/>
+      <circle cx="365" cy="272" r=".9" opacity=".4"/><circle cx="366" cy="434" r="1" opacity=".4"/>
+      <circle cx="318" cy="702.7" r=".9" opacity=".45"/><circle cx="345" cy="711" r=".8" opacity=".4"/>
+      <circle cx="35" cy="692" r=".8" opacity=".4"/><circle cx="39.3" cy="719" r=".8" opacity=".4"/>
+      <circle cx="222.7" cy="712.3" r=".95" opacity=".45"/><circle cx="216" cy="736.7" r=".9" opacity=".4"/>
+      <circle cx="302.7" cy="754.7" r=".85" opacity=".4"/><circle cx="205.7" cy="822.3" r=".9" opacity=".4"/>
+      <circle cx="102.7" cy="826.7" r=".8" opacity=".35"/>
+    </g>
+    <g fill="#8fb3a0" opacity=".5">
+      <circle cx="142" cy="28" r="1.2"/><circle cx="152.3" cy="68.7" r="1.1"/><circle cx="40" cy="149" r="1"/>
+      <circle cx="250" cy="108" r=".9"/><circle cx="280" cy="168" r=".9"/><circle cx="109.3" cy="277" r="1"/>
+      <circle cx="369" cy="352" r="1"/><circle cx="367" cy="473" r=".9"/>
+    </g>
+
+    <!-- soft paper grain over the whole scene -->
+    <rect x="0" y="0" width="390" height="844" filter="url(#grain)" opacity=".07" style="mix-blend-mode:overlay"/>
+  </svg>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- top status row -->
+  <header>
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="badgeLeaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#bfae7c"/><stop offset="1" stop-color="#e9d9a4"/></linearGradient></defs>
+        <path d="M4.2,18.6 C3.9,11.2 8.8,5.6 19.4,4.2 C20.2,13.2 14.1,19 4.2,18.6Z" fill="url(#badgeLeaf)"/>
+        <path d="M4.4,18.4 C7.8,14.4 11.4,11.3 15.4,8.6" fill="none" stroke="#a8925c" stroke-width=".9" opacity=".75"/>
+      </svg>
+    </div>
+    <div class="day-info">
+      <div class="day">DAY 07</div>
+      <div class="place">Dusk in the Hollow</div>
+    </div>
+    <button class="wallet" type="button" aria-label="Dew coin balance: 128 coins">
+      <img src="assets/05_dew_coin.png" alt="">
+      <span class="amount">128</span>
+    </button>
+  </header>
+
+  <img class="wordmark" src="assets/01_moss_and_moth_wordmark.png" alt="Moss &amp; Moth — Night Apothecary" draggable="false">
+
+  <div class="order-head" aria-hidden="true">
+    <svg class="oh-star gold" style="left:67.3px;top:177.15px;width:6.4px;height:6.4px" viewBox="-10 -10 20 20"><use href="#star4"/></svg>
+    <span class="oh-line l"></span>
+    <span class="oh-text">TONIGHT'S ORDER</span>
+    <span class="oh-line r"></span>
+    <svg class="oh-star pale" style="left:277.3px;top:176.7px;width:7.2px;height:7.2px" viewBox="-10 -10 20 20"><use href="#star4"/></svg>
+    <svg class="oh-star gold" style="left:316.6px;top:177.15px;width:6.4px;height:6.4px" viewBox="-10 -10 20 20"><use href="#star4"/></svg>
+  </div>
+
+  <!-- tonight's order ticket -->
+  <img class="card-art" src="assets/02_order_card_blank.png" alt="" draggable="false">
+  <section class="card-ui" aria-label="Tonight's order: Moondew Tonic">
+    <div class="order-pill" title="Order 07">
+      <svg viewBox="-10 -10 20 20" aria-hidden="true" style="color:#a37d3d"><use href="#star4" fill="currentColor"/></svg>
+      <span>ORDER 07</span>
+    </div>
+    <div class="due-label">DUE AT MOONRISE</div>
+
+    <img class="jar" src="assets/04_moondew_jar.png" alt="A glass jar of moondew tonic holding a glowing white moonflower" draggable="false">
+
+    <h1 class="card-title">Moondew Tonic</h1>
+    <p class="card-sub">A warm sip for restless wings.</p>
+
+    <div class="orn-divider" aria-hidden="true">
+      <span class="dline"></span><span class="dot"></span>
+      <svg class="spark" viewBox="-10 -10 20 20"><use href="#star4" fill="currentColor"/></svg>
+      <span class="dot"></span><span class="dline rev"></span>
+    </div>
+
+    <div class="pills" aria-label="Ingredients">
+      <div class="pill p1">
+        <span class="ic"><svg width="9.5" height="9.5" viewBox="0 0 10 10" aria-hidden="true"><path d="M5,.7 C5,.7 9.1,5 9.1,7.05 A4.1,4.1 0 0 1 .9,7.05 C.9,5 5,.7 5,.7Z" fill="#589b93"/><path d="M5.05,4.6 C5.05,4.6 6.6,6.2 6.6,7.2 A1.55,1.55 0 0 1 3.5,7.2 C3.5,6.2 5.05,4.6 5.05,4.6Z" fill="#d6e6d3" opacity=".9"/></svg></span>
+        <span class="name">Dewdrop</span><span class="mult">&times;2</span>
+      </div>
+      <div class="pill p2">
+        <span class="ic"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.2,9.1 C.9,4.6 4,1.2 9.2,.9 C9.6,5.6 6.4,9 1.2,9.1Z" fill="#6b9c55"/><path d="M1.8,8.5 C3.4,6.5 5.2,4.7 7.6,2.8" fill="none" stroke="#d8e3b8" stroke-width=".65" opacity=".85" stroke-linecap="round"/></svg></span>
+        <span class="name">Moonpetal</span><span class="mult">&times;1</span>
+      </div>
+      <div class="pill p3">
+        <span class="ic"><svg width="10" height="10" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#star4" fill="#d3963b"/><circle cx="4.3" cy="-4.6" r="1.15" fill="#d3963b"/></svg></span>
+        <span class="name">Stardust</span><span class="mult">&times;1</span>
+      </div>
+    </div>
+
+    <div class="reward">
+      <img class="coin" src="assets/05_dew_coin.png" alt="" draggable="false">
+      <div class="rw-label">YOUR REWARD</div>
+      <div class="rw-num">24</div>
+      <div class="rw-unit">dew coins</div>
+      <span class="vdiv" aria-hidden="true"></span>
+      <div class="rw-title">3 fireflies</div>
+      <div class="rw-sub">are waiting for a sip.</div>
+    </div>
+
+    <p class="tagline">Small-batch, sealed at dusk.</p>
+    <svg class="sprig" viewBox="0 0 27 14" aria-hidden="true">
+      <path d="M14.8,.8 C11.1,3.2 10.2,5.5 12.2,7.8 C16,6.7 17.7,3.9 14.8,.8Z" fill="#94a785"/>
+      <path d="M8.4,5.6 C4.4,6.6 2.5,9.4 3.4,12.7 C7.5,12.3 10.4,10.2 10.3,7.4Z" fill="#a5b392"/>
+      <circle cx="7.4" cy="8.3" r="1.25" fill="#c7a469"/>
+      <path d="M20.3,6.1 C16.6,7.4 14.7,9.7 15.6,12.8 C19.8,12.7 22.3,10.3 22.1,7.4Z" fill="#9daf8d"/>
+    </svg>
+  </section>
+
+  <!-- primary call to action -->
+  <button class="cta" type="button" aria-label="Brew and deliver Moondew Tonic">
+    <img src="assets/03_primary_button_empty.png" alt="" draggable="false">
+    <span class="cta-inner">Brew &amp; deliver
+      <svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.9,5 H11"/><path d="M7.1,1.1 L11,5 L7.1,8.9"/></svg>
+    </span>
+  </button>
+
+  <div class="peek-wrap">
+    <a class="peek" href="#recipe-book">Peek at the recipe book
+      <svg viewBox="0 0 10 8.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.8,4.3 H9.2"/><path d="M5.7,1 L9.1,4.3 L5.7,7.6"/></svg>
+    </a>
+  </div>
+
+  <div class="batch-status">TWO JARS LEFT IN THIS BATCH</div>
+
+  <!-- bottom tab bar -->
+  <nav class="tabbar" aria-label="Primary">
+    <button class="tab active" type="button" aria-current="page">
+      <svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6,19.4 C4.1,12.2 9.2,5.6 20.2,4.1 C20.8,13.2 14.7,19.5 4.6,19.4Z" fill="#f7f0d3"/><path d="M6.2,18 C9.5,14 13.1,10.8 17.1,7.9" fill="none" stroke="#e0d3aa" stroke-width=".8" opacity=".7" stroke-linecap="round"/></svg>
+      <span class="tlabel">Garden</span><span class="dot"></span>
+    </button>
+    <button class="tab idle shelf" type="button">
+      <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.4" width="6" height="3.4" rx=".9"/><path d="M10,5.8 V8.2 C7.3,9 5.6,11.1 5.6,13.8 V18.1 C5.6,19.8 7,21.2 8.7,21.2 H15.3 C17,21.2 18.4,19.8 18.4,18.1 V13.8 C18.4,11.1 16.7,9 14,8.2 V5.8"/><path d="M8.5,14.4 C9,13.2 10.1,12.4 11.4,12.1" stroke-width="1.6"/></svg>
+      <span class="tlabel">Shelf</span>
+    </button>
+    <button class="tab idle ledger" type="button">
+      <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.4" width="17.6" height="17.2" rx="2.6"/><path d="M8,3.9 V20.1"/><path d="M11.6,8.1 H16.8 M11.6,11.8 H16.8 M11.6,15.5 H16.8"/></svg>
+      <span class="tlabel">Ledger</span>
+    </button>
+  </nav>
+</div>
+</body>
+</html>

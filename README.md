@@ -8,9 +8,9 @@ GameArtKit is a Host-only plugin bundle for DeepSeek Harness (DSH). It registers
 
 It is **not** a general screenshot-to-HTML generator. The preview it builds is a review artifact derived from the spec, not a new game page. GameArtKit does not replace general screenshot-to-code tools or design-token extractors, and it does not train a model. The model in your DSH session handles semantics and design judgement; the deterministic parts — file inspection, alpha normalization, pixel sampling/measurement with Pillow/numpy, validation, building, and pixel diffing — run as local tool calls.
 
-![Synthetic paw-dice reference and its spec-driven preview](examples/screenshots/paw-dice-preview.png)
+![Isolated A/B on the synthetic Moss & Moth fixture: reference, build without GameArtKit, build with /gameartkit](docs/preview.png)
 
-*Above: the synthetic `paw-dice` demo — reference with annotation boxes on the left, spec-driven Canvas preview on the right. Everything in it is generated for this repository. The example, screenshots, and tests live in the git repository and are not part of the packed npm plugin tarball. See [examples/README.md](examples/README.md).*
+*Above: a fresh isolated A/B on the synthetic `Moss & Moth — Night Apothecary` target. Left is the 1170×2532 reference; centre and right are builds by two separate fresh DSH sessions from the same five raw assets and the same brief — one without GameArtKit, one using `/gameartkit`. Both results are close; this is one run, not a benchmark. [Method, measurements and caveats](examples/ab-moss-and-moth/README.md). The original `paw-dice` spec-rebuild example remains in [examples/README.md](examples/README.md).*
 
 ## What it does
 

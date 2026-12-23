@@ -1,4 +1,8 @@
-# GameArtKit 示例：猫爪骰子铺（paw-dice）
+# GameArtKit 示例
+
+> 另有一个**独立会话的 A/B 对照**：[Moss & Moth — Night Apothecary](ab-moss-and-moth/README.md)。同一张新合成参考图与五张 raw 素材分别交给互不共享上下文、请求不互通的两个新会话——一个不用 GameArtKit，一个用 `/gameartkit`；请看三图对照、方法、局限与数值。
+
+## 原示例：猫爪骰子铺（paw-dice）
 
 这是一个 **100% 合成、原创、无第三方素材** 的 artkit 公开示例：把一张自绘的竖屏 mini-game UI 参考图「拆解 → 规范化 → 量测 → 写成 `artkit-spec/1` 规格包 → 标注 / 预览 / 重建 → 截图」，展示 GameArtKit 的完整工作流。
 

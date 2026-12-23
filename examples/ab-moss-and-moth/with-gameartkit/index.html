@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss &amp; Moth — Night Apothecary</title>
+<style>
+  :root{
+    --ink:#1a3b35; --muted:#5a6c5e; --cream:#ebe1ce; --creamtext:#f4edd9;
+    --ui:"-apple-system",BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#031011;}
+  body{overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  #fit{position:relative;left:0;width:390px;height:844px;overflow:hidden;background:#031011;}
+  #stage{position:absolute;left:0;top:0;width:1170px;height:2532px;zoom:0.333333333333;overflow:hidden;
+    font-family:var(--ui);color:var(--creamtext);-webkit-font-smoothing:antialiased}
+  .abs{position:absolute}
+  img{display:block;-webkit-user-drag:none}
+  button{font:inherit;color:inherit}
+  svg{display:block}
+
+  /* ---------------- background ---------------- */
+  .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 470px 560px at 50% 23.5%, rgba(43,86,72,.82) 0%, rgba(31,63,53,.68) 34%, rgba(17,44,38,.34) 62%, rgba(6,25,27,0) 100%),
+      radial-gradient(ellipse 520px 420px at 50% 83%, rgba(25,64,53,.30) 0%, rgba(7,28,25,0) 74%),
+      linear-gradient(180deg,#041416 0%,#071c1d 8%,#0a2422 22%,#0b2623 40%,#0a2320 55%,#071c1a 68%,#061917 80%,#031110 100%);
+  }
+  .bg::after{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 520px 60px at 50% 73.5%, rgba(0,0,0,.21), transparent 70%),
+      radial-gradient(ellipse 760px 520px at 50% 102%, rgba(0,0,0,.32), transparent 70%);
+  }
+  .bgart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .bgart .arch{fill:none;stroke:#3e6154;stroke-width:2;opacity:.18}
+  .bgart .arch.inner{stroke-width:1.6;opacity:.13}
+
+  /* ---------------- header ---------------- */
+  .badge{position:absolute;left:67px;top:76px;width:89px;height:88px;border-radius:50%;
+    background:radial-gradient(circle at 50% 42%, #1a423b 0%, #12342e 55%, #0e2b27 100%);
+    border:3px solid #5b7c69;
+    box-shadow:inset 0 0 0 1px rgba(8,29,25,.55), 0 0 16px rgba(50,92,74,.16)}
+  .badge::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(142,166,133,.42)}
+  .badge svg{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-52%)}
+  .daycopy{position:absolute;left:179px;top:0}
+  .day{position:absolute;left:0;top:84px;font-size:32px;line-height:1;font-weight:700;letter-spacing:1.35px;color:#f4edda;white-space:nowrap}
+  .day-sub{position:absolute;left:0;top:128px;font-size:24px;line-height:1;font-weight:400;letter-spacing:.1px;color:#d3d7bf;white-space:nowrap}
+  .purse{position:absolute;left:839px;top:74px;width:258px;height:94px;border-radius:47px;
+    background:linear-gradient(180deg, rgba(21,50,44,.96), rgba(12,36,32,.96));
+    border:2px solid #3b5748;box-shadow:inset 0 1px 0 rgba(176,203,168,.10), 0 3px 10px rgba(0,0,0,.20);display:block}
+  .purse img{position:absolute;left:8px;top:9px;width:79px;height:79px}
+  .balance{position:absolute;right:30px;top:25px;font-size:42px;line-height:1;font-weight:700;letter-spacing:.2px;color:#fff2cf;font-variant-numeric:tabular-nums}
+  .toprule{position:absolute;left:0;top:185px;width:1170px;height:2px;background:rgba(180,206,181,.17)}
+
+  /* ---------------- wordmark ---------------- */
+  .wordmark{position:absolute;left:152px;top:174px;width:865px;height:285px;pointer-events:none;user-select:none}
+
+  /* ---------------- section heading ---------------- */
+  .order-heading{position:absolute;left:0;top:0;width:1170px;height:0}
+  .heading-title{position:absolute;left:0;top:526px;width:1170px;margin:0;text-align:center;font-size:25px;line-height:1;font-weight:600;letter-spacing:5.5px;color:#e9e1c8;white-space:nowrap}
+  .hrule{position:absolute;top:534px;height:2px;background:rgba(141,160,125,.50)}
+  .hrule.l{left:228px;width:118px}
+  .hrule.r{left:765px;width:120px}
+  .spark{position:absolute;color:#d8ce9b}
+  .spark.head-l{left:202px;top:522px;width:20px;height:20px;opacity:.92}
+  .spark.head-r{left:943px;top:522px;width:20px;height:20px;opacity:.92}
+  .dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#8b906d}
+  .dot.hl{left:359px;top:537px}.dot.hr{left:796px;top:537px}
+
+  /* ---------------- card ---------------- */
+  .order-card{position:absolute;left:0;top:0;width:1170px;height:2532px;pointer-events:none}
+  .card-bg{position:absolute;left:-137px;top:413px;width:1444px;height:1692px}
+  .card-tag{position:absolute;left:177px;top:698px;width:216px;height:56px;border-radius:28px;
+    background:linear-gradient(180deg,#ddd3b7,#d7ccae);border:2px solid #c1b391;
+    display:flex;align-items:center;padding-left:15px;gap:8px;color:#335247}
+  .card-tag svg{width:22px;height:22px;flex:none;color:#ab8448}
+  .tag-label{font-size:25px;font-weight:600;letter-spacing:1.95px;line-height:1;white-space:nowrap}
+  .card-due{position:absolute;left:779px;top:711px;width:212px;text-align:right;font-size:19px;line-height:1;font-weight:500;letter-spacing:3.2px;color:#8a826b;white-space:nowrap}
+  .jar{position:absolute;left:408px;top:749px;width:350px;height:451px}
+  .card-title{position:absolute;left:0;top:1254px;width:1170px;margin:0;text-align:center;font-family:var(--serif);font-size:60px;line-height:1;font-weight:600;letter-spacing:2.9px;color:#173a34;white-space:nowrap}
+  .card-subtitle{position:absolute;left:0;top:1321px;width:1170px;margin:0;text-align:center;font-size:28px;line-height:1;font-weight:400;letter-spacing:.25px;color:#5b6d5e;white-space:nowrap}
+  .card-divider{position:absolute;top:1390px;height:2px;background:#beb296}
+  .card-divider.l{left:206px;width:224px}.card-divider.r{left:738px;width:216px}
+  .card-dot{position:absolute;top:1389px;width:6px;height:6px;border-radius:50%;background:#b3a57d}
+  .card-dot.d1{left:497px}.card-dot.d2{left:666px}
+  .spark.card-mid{left:572px;top:1379px;width:26px;height:26px;color:#b28e52;opacity:.95}
+
+  .ingredients{position:absolute;left:178px;top:1404px;width:815px;height:106px;display:flex;gap:17px;margin:0;padding:0;list-style:none}
+  .chip{position:relative;height:106px;border-radius:27px;background:linear-gradient(180deg,#e6dcc2,#dfd4b9);border:2px solid #c7b998;flex:none}
+  .chip:nth-child(1){width:253px}.chip:nth-child(2){width:263px}.chip:nth-child(3){width:265px}
+  .chip .disc{position:absolute;left:12px;top:24px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+  .chip:nth-child(1) .disc{background:#d2e2d8}
+  .chip:nth-child(2) .disc{background:#d6e4cd}
+  .chip:nth-child(3) .disc{background:#dde2d0}
+  .chip .disc svg{width:26px;height:28px}
+  .chip .name{position:absolute;left:71px;top:27px;font-size:26px;line-height:1;font-weight:500;letter-spacing:.2px;color:#223c33;white-space:nowrap}
+  .chip .count{position:absolute;right:14px;top:28px;font-size:24px;line-height:1;font-weight:600;color:#8e5f26;white-space:nowrap}
+
+  .reward{position:absolute;left:180px;top:1512px;width:811px;height:128px;border-radius:26px;
+    background:linear-gradient(180deg,#21443c 0%,#1f3f38 55%,#1c3a33 100%);
+    box-shadow:inset 0 1px 0 rgba(207,226,201,.05)}
+  .reward .coin{position:absolute;left:8px;top:12px;width:95px;height:95px}
+  .reward-eyebrow{position:absolute;left:108px;top:15px;font-size:18px;line-height:1;font-weight:600;letter-spacing:1.95px;color:#bfd0c1;white-space:nowrap}
+  .reward-amount{position:absolute;left:107px;top:40px;font-size:48px;line-height:1;font-weight:800;letter-spacing:.5px;color:#f1c86f;font-family:var(--ui);white-space:nowrap}
+  .reward-unit{position:absolute;left:190px;top:69px;font-size:20px;line-height:1;font-weight:400;color:#e9e3c9;white-space:nowrap}
+  .reward-rule{position:absolute;left:342px;top:24px;width:2px;height:84px;background:rgba(126,153,136,.55)}
+  .reward-headline{position:absolute;left:368px;top:33px;font-family:var(--serif);font-size:29px;line-height:1;font-weight:600;letter-spacing:.2px;color:#f0ead4;white-space:nowrap}
+  .reward-note{position:absolute;left:368px;top:75px;font-size:24px;line-height:1;font-weight:400;letter-spacing:.1px;color:#aec3b4;white-space:nowrap}
+  .card-quote{position:absolute;left:0;top:1697px;width:1170px;margin:0;text-align:center;font-family:var(--serif);font-size:27px;line-height:1;font-style:italic;letter-spacing:2.1px;color:#6b5c3f;white-space:nowrap}
+  .card-leaves{position:absolute;left:566px;top:1728px;width:60px;height:32px}
+  .card-leaves i{position:absolute;display:block;width:13px;height:20px;border-radius:60% 60% 60% 60%/70% 70% 70% 70%;background:#90a67f}
+  .card-leaves i:nth-child(1){left:3px;top:2px;transform:rotate(-30deg);background:#95aa84}
+  .card-leaves i:nth-child(2){left:22px;top:0;transform:rotate(15deg);background:#9caf89}
+  .card-leaves i:nth-child(3){left:39px;top:6px;transform:rotate(45deg);background:#8ba07d}
+
+  /* ---------------- primary CTA ---------------- */
+  .brew{position:absolute;left:79px;top:1856px;width:1012px;height:283px;padding:0;border:0;background:none;cursor:pointer;
+    border-radius:140px;-webkit-tap-highlight-color:transparent}
+  .brew-bg{position:absolute;inset:0;width:100%;height:100%;border-radius:140px;transition:filter .15s ease, transform .15s ease}
+  .brew-inner{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:20px}
+  .brew-label{position:relative;top:-7px;font-size:44px;line-height:1;font-weight:800;letter-spacing:.1px;color:#452a12;
+    text-shadow:0 2px 0 rgba(255,235,187,.55), 0 3px 7px rgba(70,35,6,.30)}
+  .brew-arrow{position:relative;top:-6px;font-size:42px;line-height:1;font-weight:400;color:#4a2e14}
+  .brew:hover .brew-bg{filter:brightness(1.055) saturate(1.03)}
+  .brew:active .brew-bg{filter:brightness(.96);transform:translateY(2px) scale(.997)}
+  .brew:active .brew-inner{transform:translateY(2px)}
+  .brew:focus-visible{outline:5px solid #fff2c9;outline-offset:9px}
+  .brew:focus:not(:focus-visible){outline:none}
+
+  /* ---------------- secondary link / note ---------------- */
+  .peek{position:absolute;left:432px;top:2130px;display:flex;align-items:baseline;gap:9px;text-decoration:none;color:#f3ead3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .peek-label{font-size:27px;line-height:1;font-weight:600;letter-spacing:.15px;white-space:nowrap}
+  .peek-arrow{font-size:27px;line-height:1;font-weight:400;transform:translateY(1px)}
+  .peek-underline{position:absolute;left:432px;top:2168px;width:279px;height:2px;background:rgba(155,163,127,.85);transition:background .15s ease,height .15s ease}
+  .peek:hover .peek-label{color:#fff6da}
+  .peek:hover .peek-arrow{transform:translate(3px,1px)}
+  .peek:hover + .peek-underline{background:#e5d9a9}
+  .peek:active .peek-label{color:#e4dab6}
+  .peek:focus-visible{outline:3px solid #fff2c9;outline-offset:6px;border-radius:4px}
+  .batch-note{position:absolute;left:0;top:2216px;width:1170px;margin:0;text-align:center;font-size:19px;line-height:1;font-weight:500;letter-spacing:1.8px;color:#d4d8c0;white-space:nowrap}
+
+  /* ---------------- bottom nav ---------------- */
+  .nav{position:absolute;left:78px;top:2294px;width:1013px;height:181px;border-radius:58px;
+    background:linear-gradient(180deg,#102e29,#0b2521 55%,#0a211e);
+    border:2px solid #345040;
+    box-shadow:inset 0 0 0 1px rgba(113,140,108,.13), inset 0 10px 22px rgba(0,0,0,.26), 0 14px 30px rgba(0,0,0,.25)}
+  .nav::before{content:"";position:absolute;inset:9px;border-radius:49px;border:1.5px solid rgba(118,142,110,.13);pointer-events:none}
+  .tab{position:absolute;top:18px;height:146px;padding:0;border:2px solid transparent;border-radius:32px;
+    background:transparent;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent;color:#d7dcc4;transition:background .15s ease}
+  .tab.garden{left:33px;width:258px}
+  .tab.shelf{left:368px;width:276px}
+  .tab.ledger{left:713px;width:276px}
+  .tab .ticon{position:absolute;left:50%;transform:translateX(-50%);display:block}
+  .tab.garden .ticon{top:31px;width:31px;height:30px}
+  .tab.shelf .ticon{top:38px;width:24px;height:28px}
+  .tab.ledger .ticon{top:37px;width:28px;height:28px}
+  .tab .tlabel{position:absolute;left:0;width:100%;top:89px;text-align:center;font-size:24px;line-height:1;font-weight:500;letter-spacing:.25px;white-space:nowrap}
+  .tab.active{background:linear-gradient(180deg,#285342 0%,#234a3c 60%,#214638 100%);border-color:#3e6451;box-shadow:inset 0 1px 0 rgba(210,232,198,.08), 0 8px 18px rgba(0,0,0,.22)}
+  .tab.active .tlabel{color:#fff7db;font-weight:600}
+  .tab.active .ticon{color:#f1e7c0}
+  .tab:not(.active):hover{background:rgba(153,183,150,.07)}
+  .tab:active{background:rgba(153,183,150,.13)}
+  .tab:focus-visible{outline:4px solid #fff2c9;outline-offset:-4px}
+  .tab-indicator{position:absolute;left:152px;top:154px;width:20px;height:5px;border-radius:2.5px;background:#d8c48a}
+  .tab.garden .tlabel{color:#fff7db}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="fit">
+<div id="stage" class="stage">
+  <div class="bg" aria-hidden="true"></div>
+  <svg class="bgart" viewBox="0 0 1170 2532" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="leaf" viewBox="0 0 60 34" overflow="visible">
+        <path d="M2 17 C12 3 36 0 58 17 C36 32 14 32 2 17Z" fill="currentColor"/>
+        <path d="M4 17 C20 13 38 14 55 17" fill="none" stroke="#d6e6c8" stroke-opacity=".24" stroke-width="1.4"/>
+        <path d="M27 13 C30 11 33 9 37 8 M30 17 C35 17 40 17 45 17 M28 21 C31 23 34 25 37 26" fill="none" stroke="#d6e6c8" stroke-opacity=".15" stroke-width="1"/>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 28 28"><path d="M14 0 C15.1 9.2 18.8 12.9 28 14 C18.8 15.1 15.1 18.8 14 28 C12.9 18.8 9.2 15.1 0 14 C9.2 12.9 12.9 9.2 14 0Z" fill="currentColor"/></symbol>
+    </defs>
+    <ellipse class="arch" cx="585" cy="520" rx="347" ry="495"/>
+    <ellipse class="arch inner" cx="585" cy="520" rx="331" ry="479"/>
+    <path d="M28 66 C 52 165 100 310 183 437" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M1142 66 C 1118 165 1070 310 987 437" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M22 655 C 60 780 55 900 82 1035" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M1148 1260 C 1100 1360 1060 1435 1040 1570" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M22 1670 C 70 1750 95 1790 135 1855" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M30 2225 C 55 2290 40 2400 48 2500" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M1140 2110 C 1080 2210 1020 2330 1010 2480" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M155 470 C 100 510 70 560 40 610" fill="none" stroke="#284a3c" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<use href="#leaf" x="10" y="120" width="56" height="32" transform="rotate(-50 38 136)" color="#335e4c" opacity="0.76"/>
+<use href="#leaf" x="58" y="129" width="56" height="32" transform="rotate(-15 86 145)" color="#284f40" opacity="0.55"/>
+<use href="#leaf" x="34" y="194" width="56" height="32" transform="rotate(-70 62 210)" color="#3b6a55" opacity="0.69"/>
+<use href="#leaf" x="91" y="208" width="56" height="32" transform="rotate(-5 119 224)" color="#30594a" opacity="0.83"/>
+<use href="#leaf" x="54" y="264" width="56" height="32" transform="rotate(-60 82 280)" color="#335e4c" opacity="0.62"/>
+<use href="#leaf" x="119" y="284" width="56" height="32" transform="rotate(-15 147 300)" color="#284f40" opacity="0.76"/>
+<use href="#leaf" x="83" y="333" width="56" height="32" transform="rotate(-60 111 349)" color="#3b6a55" opacity="0.55"/>
+<use href="#leaf" x="147" y="367" width="56" height="32" transform="rotate(-15 175 383)" color="#30594a" opacity="0.69"/>
+<use href="#leaf" x="129" y="418" width="56" height="32" transform="rotate(-45 157 434)" color="#335e4c" opacity="0.83"/>
+<use href="#leaf" x="75" y="398" width="56" height="32" transform="rotate(-70 103 414)" color="#284f40" opacity="0.62"/>
+<use href="#leaf" x="1104" y="114" width="56" height="32" transform="rotate(50 1132 130)" color="#335e4c" opacity="0.76"/>
+<use href="#leaf" x="1056" y="124" width="56" height="32" transform="rotate(15 1084 140)" color="#284f40" opacity="0.55"/>
+<use href="#leaf" x="1080" y="189" width="56" height="32" transform="rotate(70 1108 205)" color="#3b6a55" opacity="0.69"/>
+<use href="#leaf" x="1022" y="204" width="56" height="32" transform="rotate(5 1050 220)" color="#30594a" opacity="0.83"/>
+<use href="#leaf" x="1060" y="259" width="56" height="32" transform="rotate(60 1088 275)" color="#335e4c" opacity="0.62"/>
+<use href="#leaf" x="994" y="280" width="56" height="32" transform="rotate(15 1022 296)" color="#284f40" opacity="0.76"/>
+<use href="#leaf" x="1032" y="329" width="56" height="32" transform="rotate(60 1060 345)" color="#3b6a55" opacity="0.55"/>
+<use href="#leaf" x="968" y="364" width="56" height="32" transform="rotate(15 996 380)" color="#30594a" opacity="0.69"/>
+<use href="#leaf" x="985" y="414" width="56" height="32" transform="rotate(45 1013 430)" color="#335e4c" opacity="0.83"/>
+<use href="#leaf" x="1038" y="394" width="56" height="32" transform="rotate(70 1066 410)" color="#284f40" opacity="0.62"/>
+<use href="#leaf" x="34" y="684" width="56" height="32" transform="rotate(45 62 700)" color="#335e4c" opacity="0.55"/>
+<use href="#leaf" x="82" y="726" width="56" height="32" transform="rotate(30 110 742)" color="#284f40" opacity="0.69"/>
+<use href="#leaf" x="20" y="744" width="56" height="32" transform="rotate(-60 48 760)" color="#3b6a55" opacity="0.83"/>
+<use href="#leaf" x="74" y="790" width="56" height="32" transform="rotate(-15 102 806)" color="#30594a" opacity="0.62"/>
+<use href="#leaf" x="30" y="840" width="56" height="32" transform="rotate(-55 58 856)" color="#335e4c" opacity="0.76"/>
+<use href="#leaf" x="87" y="862" width="56" height="32" transform="rotate(20 115 878)" color="#284f40" opacity="0.55"/>
+<use href="#leaf" x="50" y="909" width="56" height="32" transform="rotate(35 78 925)" color="#3b6a55" opacity="0.69"/>
+<use href="#leaf" x="22" y="939" width="56" height="32" transform="rotate(-65 50 955)" color="#30594a" opacity="0.83"/>
+<use href="#leaf" x="2" y="978" width="56" height="32" transform="rotate(-80 30 994)" color="#335e4c" opacity="0.62"/>
+<use href="#leaf" x="64" y="994" width="56" height="32" transform="rotate(20 92 1010)" color="#284f40" opacity="0.76"/>
+<use href="#leaf" x="1060" y="1304" width="56" height="32" transform="rotate(-35 1088 1320)" color="#335e4c" opacity="0.76"/>
+<use href="#leaf" x="1096" y="1339" width="56" height="32" transform="rotate(25 1124 1355)" color="#284f40" opacity="0.55"/>
+<use href="#leaf" x="1032" y="1374" width="56" height="32" transform="rotate(35 1060 1390)" color="#3b6a55" opacity="0.69"/>
+<use href="#leaf" x="1076" y="1414" width="56" height="32" transform="rotate(-25 1104 1430)" color="#30594a" opacity="0.83"/>
+<use href="#leaf" x="1022" y="1454" width="56" height="32" transform="rotate(30 1050 1470)" color="#335e4c" opacity="0.62"/>
+<use href="#leaf" x="1068" y="1484" width="56" height="32" transform="rotate(-20 1096 1500)" color="#284f40" opacity="0.76"/>
+<use href="#leaf" x="1012" y="1524" width="56" height="32" transform="rotate(40 1040 1540)" color="#3b6a55" opacity="0.55"/>
+<use href="#leaf" x="1052" y="1554" width="56" height="32" transform="rotate(-15 1080 1570)" color="#30594a" opacity="0.69"/>
+<use href="#leaf" x="24" y="1686" width="56" height="32" transform="rotate(38 52 1702)" color="#335e4c" opacity="0.83"/>
+<use href="#leaf" x="78" y="1708" width="56" height="32" transform="rotate(-30 106 1724)" color="#284f40" opacity="0.62"/>
+<use href="#leaf" x="46" y="1746" width="56" height="32" transform="rotate(-55 74 1762)" color="#3b6a55" opacity="0.76"/>
+<use href="#leaf" x="102" y="1776" width="56" height="32" transform="rotate(25 130 1792)" color="#30594a" opacity="0.55"/>
+<use href="#leaf" x="60" y="1799" width="56" height="32" transform="rotate(-30 88 1815)" color="#335e4c" opacity="0.69"/>
+<use href="#leaf" x="124" y="1821" width="56" height="32" transform="rotate(45 152 1837)" color="#284f40" opacity="0.83"/>
+<use href="#leaf" x="12" y="1824" width="56" height="32" transform="rotate(-70 40 1840)" color="#3b6a55" opacity="0.62"/>
+<use href="#leaf" x="77" y="1846" width="56" height="32" transform="rotate(25 105 1862)" color="#30594a" opacity="0.76"/>
+<use href="#leaf" x="132" y="2154" width="56" height="32" transform="rotate(-30 160 2170)" color="#335e4c" opacity="0.76"/>
+<use href="#leaf" x="198" y="2164" width="56" height="32" transform="rotate(20 226 2180)" color="#284f40" opacity="0.55"/>
+<use href="#leaf" x="162" y="2219" width="56" height="32" transform="rotate(-50 190 2235)" color="#3b6a55" opacity="0.69"/>
+<use href="#leaf" x="12" y="2324" width="56" height="32" transform="rotate(35 40 2340)" color="#30594a" opacity="0.83"/>
+<use href="#leaf" x="60" y="2352" width="56" height="32" transform="rotate(-20 88 2368)" color="#335e4c" opacity="0.62"/>
+<use href="#leaf" x="-3" y="2389" width="56" height="32" transform="rotate(-20 25 2405)" color="#284f40" opacity="0.76"/>
+<use href="#leaf" x="46" y="2426" width="56" height="32" transform="rotate(30 74 2442)" color="#3b6a55" opacity="0.55"/>
+<use href="#leaf" x="-6" y="2446" width="56" height="32" transform="rotate(-55 22 2462)" color="#30594a" opacity="0.69"/>
+<use href="#leaf" x="22" y="2479" width="56" height="32" transform="rotate(20 50 2495)" color="#335e4c" opacity="0.83"/>
+<use href="#leaf" x="82" y="2464" width="56" height="32" transform="rotate(45 110 2480)" color="#284f40" opacity="0.62"/>
+<use href="#leaf" x="972" y="2144" width="56" height="32" transform="rotate(-25 1000 2160)" color="#335e4c" opacity="0.76"/>
+<use href="#leaf" x="912" y="2184" width="56" height="32" transform="rotate(25 940 2200)" color="#284f40" opacity="0.55"/>
+<use href="#leaf" x="1032" y="2209" width="56" height="32" transform="rotate(35 1060 2225)" color="#3b6a55" opacity="0.69"/>
+<use href="#leaf" x="1100" y="2239" width="56" height="32" transform="rotate(-20 1128 2255)" color="#30594a" opacity="0.83"/>
+<use href="#leaf" x="1057" y="2294" width="56" height="32" transform="rotate(30 1085 2310)" color="#335e4c" opacity="0.62"/>
+<use href="#leaf" x="1090" y="2344" width="56" height="32" transform="rotate(-30 1118 2360)" color="#284f40" opacity="0.76"/>
+<use href="#leaf" x="1012" y="2354" width="56" height="32" transform="rotate(35 1040 2370)" color="#3b6a55" opacity="0.55"/>
+<use href="#leaf" x="1072" y="2394" width="56" height="32" transform="rotate(-25 1100 2410)" color="#30594a" opacity="0.69"/>
+<use href="#leaf" x="1097" y="2434" width="56" height="32" transform="rotate(30 1125 2450)" color="#335e4c" opacity="0.83"/>
+<use href="#leaf" x="1012" y="2444" width="56" height="32" transform="rotate(10 1040 2460)" color="#284f40" opacity="0.62"/>
+<use href="#leaf" x="6" y="462" width="56" height="32" transform="rotate(-40 34 478)" color="#335e4c" opacity="0.55"/>
+<use href="#leaf" x="34" y="500" width="56" height="32" transform="rotate(20 62 516)" color="#284f40" opacity="0.69"/>
+<use href="#leaf" x="12" y="540" width="56" height="32" transform="rotate(-55 40 556)" color="#3b6a55" opacity="0.83"/>
+<use href="#spark" x="426.0" y="37.0" width="18" height="18" color="#e3d9a5" opacity="0.95"/>
+<use href="#spark" x="725.5" y="42.5" width="9" height="9" color="#e3d9a5" opacity="0.8"/>
+<use href="#spark" x="89.5" y="60.5" width="11" height="11" color="#d9ce9c" opacity="0.7"/>
+<use href="#spark" x="296.0" y="144.0" width="8" height="8" color="#d9ce9c" opacity="0.55"/>
+<use href="#spark" x="482.0" y="172.0" width="10" height="10" color="#e3d9a5" opacity="0.7"/>
+<use href="#spark" x="690.0" y="178.0" width="8" height="8" color="#e3d9a5" opacity="0.6"/>
+<use href="#spark" x="1009.5" y="59.5" width="13" height="13" color="#e3d9a5" opacity="0.7"/>
+<use href="#spark" x="178.0" y="307.0" width="12" height="12" color="#d9ce9c" opacity="0.7"/>
+<use href="#spark" x="271.0" y="186.0" width="8" height="8" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="492.5" y="212.5" width="7" height="7" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="626.5" y="254.5" width="9" height="9" color="#e3d9a5" opacity="0.5"/>
+<use href="#spark" x="756.0" y="266.0" width="8" height="8" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="890.5" y="196.5" width="9" height="9" color="#d9ce9c" opacity="0.55"/>
+<use href="#spark" x="933.0" y="375.0" width="10" height="10" color="#e3d9a5" opacity="0.55"/>
+<use href="#spark" x="773.0" y="355.0" width="8" height="8" color="#d9ce9c" opacity="0.45"/>
+<use href="#spark" x="555.5" y="351.5" width="9" height="9" color="#d9ce9c" opacity="0.45"/>
+<use href="#spark" x="400.5" y="365.5" width="9" height="9" color="#d9ce9c" opacity="0.45"/>
+<use href="#spark" x="203.5" y="512.5" width="15" height="15" color="#d9ce9c" opacity="0.85"/>
+<use href="#spark" x="942.5" y="514.5" width="15" height="15" color="#d9ce9c" opacity="0.85"/>
+<use href="#spark" x="61.5" y="668.5" width="17" height="17" color="#e3d9a5" opacity="0.85"/>
+<use href="#spark" x="1078.0" y="1303.0" width="14" height="14" color="#e3d9a5" opacity="0.75"/>
+<use href="#spark" x="1044.5" y="1346.5" width="11" height="11" color="#d9ce9c" opacity="0.65"/>
+<use href="#spark" x="87.0" y="1377.0" width="14" height="14" color="#d9ce9c" opacity="0.65"/>
+<use href="#spark" x="79.5" y="1425.5" width="9" height="9" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="1099.5" y="1614.5" width="11" height="11" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="1086.0" y="1751.0" width="8" height="8" color="#d9ce9c" opacity="0.45"/>
+<use href="#spark" x="76.5" y="1774.5" width="11" height="11" color="#e3d9a5" opacity="0.6"/>
+<use href="#spark" x="85.5" y="1796.5" width="17" height="17" color="#e3d9a5" opacity="0.85"/>
+<use href="#spark" x="1083.0" y="1807.0" width="12" height="12" color="#e3d9a5" opacity="0.6"/>
+<use href="#spark" x="33.0" y="2086.0" width="10" height="10" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="923.0" y="2192.0" width="14" height="14" color="#e3d9a5" opacity="0.7"/>
+<use href="#spark" x="224.0" y="2202.0" width="12" height="12" color="#e3d9a5" opacity="0.65"/>
+<use href="#spark" x="67.0" y="2235.0" width="8" height="8" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="630.0" y="2247.0" width="10" height="10" color="#d9ce9c" opacity="0.55"/>
+<use href="#spark" x="656.0" y="2078.0" width="8" height="8" color="#d9ce9c" opacity="0.45"/>
+<use href="#spark" x="1137.0" y="2096.0" width="6" height="6" color="#d9ce9c" opacity="0.4"/>
+<use href="#spark" x="48.0" y="2458.0" width="8" height="8" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="605.0" y="2485.0" width="10" height="10" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="1054.0" y="2436.0" width="8" height="8" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="197.0" y="2327.0" width="6" height="6" color="#d9ce9c" opacity="0.4"/>
+<use href="#spark" x="95.0" y="561.0" width="10" height="10" color="#d9ce9c" opacity="0.5"/>
+<use href="#spark" x="1070.0" y="559.0" width="10" height="10" color="#d9ce9c" opacity="0.5"/>
+<circle cx="436" cy="108" r="2.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="581" cy="10" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="731" cy="96" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="286" cy="88" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="830" cy="60" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="1080" cy="250" r="2.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="50" cy="380" r="2.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="640" cy="300" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="345" cy="300" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="585" cy="600" r="2.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="420" cy="600" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="780" cy="640" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="120" cy="1100" r="2.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="1100" cy="1120" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="100" cy="1590" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="1090" cy="1690" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="60" cy="1930" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="1120" cy="1960" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="600" cy="2190" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="370" cy="2270" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="860" cy="2270" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="55" cy="2520" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="1110" cy="2500" r="2.0" fill="#cfc99a" opacity=".45"/>
+<circle cx="330" cy="80" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="900" cy="95" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="500" cy="250" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="700" cy="470" r="1.5" fill="#cfc99a" opacity=".45"/>
+<circle cx="850" cy="460" r="1.5" fill="#cfc99a" opacity=".45"/>
+
+  </svg>
+
+  <header class="topbar" aria-label="Day and dew balance">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 36 36"><path d="M4 28 C4 15 15 5 31 3 C30 17 20 28 4 28Z" fill="#efe2ad"/><path d="M7 25 C14 20 21 13 27 7" fill="none" stroke="#95a67a" stroke-width="1.4" stroke-linecap="round"/><path d="M22 29 L25 24" stroke="#6b8465" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="daycopy">
+      <span class="day">DAY 07</span>
+      <span class="day-sub">Dusk in the Hollow</span>
+    </div>
+    <div class="purse">
+      <img src="assets/dew-coin.png" alt="" width="79" height="79">
+      <span class="balance" aria-label="128 dew coins">128</span>
+    </div>
+  </header>
+  <div class="toprule" aria-hidden="true"></div>
+
+  <img class="wordmark" src="assets/wordmark.png" width="934" height="308" alt="Moss &amp; Moth — Night Apothecary">
+
+  <div class="order-heading">
+    <h2 class="heading-title">TONIGHT'S ORDER</h2>
+    <span class="hrule l"></span><span class="hrule r"></span>
+    <span class="dot hl"></span><span class="dot hr"></span>
+    <svg class="spark head-l" viewBox="0 0 28 28" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark head-r" viewBox="0 0 28 28" aria-hidden="true"><use href="#spark"/></svg>
+  </div>
+
+  <main class="order-card">
+    <img class="card-bg" src="assets/order-card.png" width="1400" height="1640" alt="">
+    <div class="card-tag">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><use href="#spark"/></svg>
+      <span class="tag-label">ORDER 07</span>
+    </div>
+    <div class="card-due">DUE AT MOONRISE</div>
+    <img class="jar" src="assets/moondew-jar.png" width="438" height="564" alt="A glass jar of Moondew Tonic holding a white starflower and green moonpetal leaves, surrounded by fireflies.">
+    <h1 class="card-title">Moondew Tonic</h1>
+    <p class="card-subtitle">A warm sip for restless wings.</p>
+    <span class="card-divider l"></span><span class="card-divider r"></span>
+    <span class="card-dot d1"></span><span class="card-dot d2"></span>
+    <svg class="spark card-mid" viewBox="0 0 28 28" aria-hidden="true"><use href="#spark"/></svg>
+
+    <ul class="ingredients" aria-label="Ingredients">
+      <li class="chip">
+        <span class="disc" aria-hidden="true"><svg viewBox="0 0 26 30"><path d="M13 2 C10.2 9 4 13.5 4 19.5 a9 9 0 0 0 18 0 C22 13.5 15.8 9 13 2Z" fill="#4b8d86"/><circle cx="9.7" cy="19" r="2.1" fill="#eaf2e8"/></svg></span>
+        <span class="name">Dewdrop</span><span class="count">×2</span>
+      </li>
+      <li class="chip">
+        <span class="disc" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M2 25 C2.8 13 11 4.5 26 3 C25.4 16 17 25 2 25Z" fill="#6b9858"/><path d="M4 23 C10 17 16 11.5 22 6" fill="none" stroke="#e5eed8" stroke-width="1.3" stroke-linecap="round"/><path d="M12 17 L10 12 M16 13 L21 14" fill="none" stroke="#e5eed8" stroke-width="1" stroke-opacity=".8"/></svg></span>
+        <span class="name">Moonpetal</span><span class="count">×1</span>
+      </li>
+      <li class="chip">
+        <span class="disc" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 2 C15.2 9.6 17.9 12.8 25.5 14 C17.9 15.2 15.2 18.4 14 26 C12.8 18.4 10.1 15.2 2.5 14 C10.1 12.8 12.8 9.6 14 2Z" fill="#c7a051"/><circle cx="21.5" cy="6.5" r="1.5" fill="#d9b76f"/></svg></span>
+        <span class="name">Stardust</span><span class="count">×1</span>
+      </li>
+    </ul>
+
+    <div class="reward">
+      <img class="coin" src="assets/dew-coin.png" alt="" width="95" height="95">
+      <span class="reward-eyebrow">YOUR REWARD</span>
+      <span class="reward-amount">24</span>
+      <span class="reward-unit">dew coins</span>
+      <span class="reward-rule" aria-hidden="true"></span>
+      <span class="reward-headline">3 fireflies</span>
+      <span class="reward-note">are waiting for a sip.</span>
+    </div>
+
+    <p class="card-quote">Small-batch, sealed at dusk.</p>
+    <span class="card-leaves" aria-hidden="true"><i></i><i></i><i></i></span>
+  </main>
+
+  <button class="brew" type="button" aria-label="Brew and deliver Moondew Tonic">
+    <img class="brew-bg" src="assets/cta.png" width="1000" height="280" alt="">
+    <span class="brew-inner"><span class="brew-label">Brew &amp; deliver</span><span class="brew-arrow" aria-hidden="true">→</span></span>
+  </button>
+
+  <a class="peek" href="#recipe-book">
+    <span class="peek-label">Peek at the recipe book</span>
+    <span class="peek-arrow" aria-hidden="true">→</span>
+  </a>
+  <span class="peek-underline" aria-hidden="true"></span>
+
+  <p class="batch-note">TWO JARS LEFT IN THIS BATCH</p>
+
+  <nav class="nav" aria-label="Primary">
+    <button class="tab garden active" type="button" aria-current="page">
+      <svg class="ticon" viewBox="0 0 36 34" aria-hidden="true"><path d="M3 29 C4 16 14 5 32 3 C31 18 20 29 3 29Z" fill="currentColor"/><path d="M7 25 C14 20 21 13 27 7" fill="none" stroke="#325a48" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="tlabel">Garden</span>
+    </button>
+    <button class="tab shelf" type="button">
+      <svg class="ticon" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5h7"/><path d="M9 6.5v3"/><path d="M15 6.5v3"/><rect x="4.5" y="9.5" width="15" height="14.2" rx="3.4"/><path d="M8.5 15.5h7"/></svg>
+      <span class="tlabel">Shelf</span>
+    </button>
+    <button class="tab ledger" type="button">
+      <svg class="ticon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="2.6"/><path d="M9.5 4v20M13 10h7M13 14.2h7M13 18.4h5"/></svg>
+      <span class="tlabel">Ledger</span>
+    </button>
+    <span class="tab-indicator" aria-hidden="true"></span>
+  </nav>
+</div>
+</div>
+<script>
+(function(){
+  var fit=document.getElementById('fit'), stage=document.getElementById('stage');
+  function resize(){
+    var w=window.innerWidth||390;
+    if(w<390){
+      stage.style.zoom='';
+      stage.style.transformOrigin='top left';
+      stage.style.transform='scale('+(w/390)+')';
+      fit.style.width='100%'; fit.style.height=Math.round(844*w/390)+'px';
+    } else {
+      stage.style.transform='none';
+      stage.style.zoom='0.333333333333';
+      fit.style.width='390px'; fit.style.height='844px';
+    }
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('orientationchange',resize);
+  resize();
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,25 @@
 
 All notable changes to GameArtKit are recorded here. The project follows semantic versioning for its package and `artkit-spec/1` schema.
 
+## 0.2.0 — DeepSeek Harness 0.4 compatibility and first npm release
+
+### Changed
+
+- Updated `engines.dsh` from `^0.3.0-rc.4` to `^0.4.0-rc.1`, so the bundle loads on DeepSeek Harness `0.4.0-rc.1`. The Host plugin still uses the unchanged `ctx.skills.registerProvider(...)` provider contract; runtime logic, skill instructions, the `artkit-spec/1` schema, and Python CLI behavior are unchanged.
+- Dropped DeepSeek Harness 0.3 from the declared compatibility range. Keep using v0.1.0 in DSH 0.3 profiles.
+- Updated the English and Chinese install documentation, plugin detail document, and roadmap for DSH 0.4 and npm installation.
+- Updated the bundled `artkit.py --version` label to `0.2.0`.
+
+### Added
+
+- Published `dsh-gameartkit@0.2.0` to npm and documented installing the package by name.
+
+### Verified
+
+- `node --test tests/test_*.mjs`: 10/10 passing.
+- `node scripts/verify-plugin.mjs`: passing.
+- `GAMEARTKIT_SKIP_CHROME=1 python3 -m unittest discover -s tests -p "test_*.py" -v`: 69 tests, 4 browser-dependent tests skipped.
+
 ## 0.1.0 — initial public preview
 
 This is the first public preview. The package is **not yet published on npm**; install it from a local checkout or packed tarball.

@@ -86,11 +86,11 @@ GameArtKit 是 DeepSeek Harness（DSH）的 Host-only 插件包，注册内置�
 
 ## 安装
 
-> **发布状态：** v0.1.0 是初始公开预览，**尚未发布到 npm**，也尚未上架任何 DSH 插件市场。请从本地 clone 或打包出的 tarball 安装，不要期待 `npm install dsh-gameartkit` 已可用。
+> **发布状态：** v0.2.0 已发布到 npm（[`dsh-gameartkit`](https://www.npmjs.com/package/dsh-gameartkit)），尚未上架任何 DSH 插件市场。已有可用 profile 可通过 `dsh plugin --profile <your-profile> add dsh-gameartkit` 安装；本地 clone 与打包 tarball 的方式仍然支持。
 
 环境要求：
 
-- 兼容的 DeepSeek Harness：`package.json` 声明 `engines.dsh: ^0.3.0-rc.4`、`engines.node: >=20`。插件只导入 Node.js 内置模块，没有运行时 npm 依赖。请确认你调用的 `dsh` CLI 与实际启动的运行时版本匹配（`0.3.0-rc.4` 或兼容版本）；`PATH` 上的第一个 `dsh` 仍可能是较旧的 `0.2.x`。通过 CLI 管理插件还需要 `pnpm` 在 `PATH` 中，因为 `dsh plugin` 会把包操作转发给 pnpm。
+- 兼容的 DeepSeek Harness：`package.json` 声明 `engines.dsh: ^0.4.0-rc.1`、`engines.node: >=20`。插件只导入 Node.js 内置模块，没有运行时 npm 依赖。请确认你调用的 `dsh` CLI 与实际启动的运行时版本匹配（`0.4.0-rc.1` 或兼容版本）；较旧的 `0.3.x` `dsh` 无法加载这个版本。通过 CLI 管理插件还需要 `pnpm` 在 `PATH` 中，因为 `dsh plugin` 会把包操作转发给 pnpm。
 - **Python 3.10+、Pillow、numpy**：所有 `artkit.py` 命令与深度 QA 都需要。
 - **Chrome 或 Chromium**：可选；实时深度 QA 需要。查找顺序为 `--chrome PATH` → `$CHROME_BIN` → `PATH` → 常见安装位置。核心流程不需要 Playwright 或 Selenium，也不依赖联网 CDN。
 - 你需要对处理的截图和素材拥有相应使用权。插件本身与脚本不上传素材。
@@ -119,6 +119,14 @@ dsh plugin --profile <your-profile> add ./dsh-gameartkit
 
 把 `<your-profile>` 换成你已经在用的 profile 名称。也可以在那个正在运行的 profile 里通过 Plugin Manager 安装。
 
+如果要安装 npm 上已发布的版本，把本地路径换成包名即可：
+
+```bash
+dsh plugin --profile <your-profile> add dsh-gameartkit
+```
+
+全新的 profile 请先按方案 B 用 `web` 模板初始化，然后同样安装 `dsh-gameartkit`，不要再用本地路径。
+
 ### B. 新建带 Web 应用的 profile
 
 先用 DSH 随附的 `web` 模板初始化新 profile。`--dump-config` 只打印合成配置后退出，因此 profile 会先建好但不会在插件安装前启动：
@@ -129,17 +137,17 @@ dsh plugin --profile gameartkit-dev add ./dsh-gameartkit
 dsh --profile gameartkit-dev
 ```
 
-第一条命令创建包含 `dsh-base` 与 `dsh-web-app` 的 profile；第二条把仓库中的 GameArtKit 安装进去；第三条用这个 profile 启动 Web UI。`dsh --profile gameartkit-dev --help` 可查看 `--port`、`--no-open` 等选项。
+第一条命令创建包含 `dsh-base` 与 `dsh-web-app` 的 profile；第二条把仓库中的 GameArtKit 安装进去（也可以改用 `dsh-gameartkit` 安装 npm 版本）；第三条用这个 profile 启动 Web UI。`dsh --profile gameartkit-dev --help` 可查看 `--port`、`--no-open` 等选项。
 
 > **`--from-default-profile` 会替换同名 profile**，用随附模板的全新副本覆盖它。只用于新 profile 名称，或你确实想重置它时；不要对需要保留内容的已有 profile 运行。
 
 ### 从打包 tarball 安装
 
-在仓库根目录运行 `npm pack` 会生成 `dsh-gameartkit-0.1.0.tgz`。把上面的 `./dsh-gameartkit` 换成这个路径即可：
+在仓库根目录运行 `npm pack` 会生成 `dsh-gameartkit-0.2.0.tgz`。把上面的 `./dsh-gameartkit` 换成这个路径即可：
 
 ```bash
 npm pack
-dsh plugin --profile <your-profile> add ./dsh-gameartkit-0.1.0.tgz
+dsh plugin --profile <your-profile> add ./dsh-gameartkit-0.2.0.tgz
 ```
 
 新 profile 也要先按方案 B 用 `web` 模板初始化，再添加 tarball，然后启动。安装按 profile 生效；skill 作为插件包内资源随包分发，不依赖全局安装的用户 skill。
@@ -152,7 +160,7 @@ dsh plugin --profile <your-profile> add ./dsh-gameartkit-0.1.0.tgz
 - **深度修复是有上限的 agent loop。** 最多 3 轮，只修漏字段、排版笔误、预览设置、有充分证据的抄录错误等客观执行问题；不是脚本自动修图，也不是一句命令就完成实装与设计的“魔法”。
 - **没有真机或交互验证。** QA 只比较由 spec 重建的预览图与参考图；不启动游戏，不验证点击、状态切换、动态数据或设备渲染。预览缺字体时会用系统回退字体，跨平台字形可能不同。
 - **依赖缺了就如实说。** 没有 Chrome/Chromium 且没有可用的 `reference/rebuilt.png` 时，脚本非零退出并给出提示，深度 QA 应报告为「未运行」。即使产出 `prebuilt-rebuilt` 回退报告，也会明确标注“不是实时渲染、可能过期”，不能当作当前预览的验证结果。
-- **早期版本。** v0.1.0 是初始公开预览，接口与文档会在保持规格兼容的前提下演进。
+- **早期版本。** v0.2.0 增加 DeepSeek Harness 0.4 兼容性，是首个 npm 发布版本；接口与文档会在保持规格兼容的前提下演进。
 
 ## 开发、测试与贡献
 

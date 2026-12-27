@@ -1,10 +1,10 @@
 # Roadmap
 
-This is a direction, not a schedule or a promise. v0.1.0 is an initial public preview; the items below describe work that would make it more useful without changing its scope.
+This is a direction, not a schedule or a promise. v0.2.0 adds DeepSeek Harness 0.4 support and is the first npm release; the items below describe work that would make it more useful without changing its scope.
 
 ## Near term
 
-- **Public release and feedback.** Publish the package from a public repository, keep the clean-profile tarball install path documented, and collect feedback from real mini-game and Canvas integrations.
+- **Public release and feedback.** Keep the npm and clean-profile install paths documented, and collect feedback from real mini-game and Canvas integrations.
 - **More synthetic examples.** Add small, self-authored demos covering other common layouts (a standalone HUD screen, a modal over live gameplay, a DOM/canvas hybrid) so users can see where the workflow fits and where it does not.
 - **Sharper diagnostics.** Improve `check` messages and the preview QA report where real usage shows ambiguity, keeping metrics descriptive rather than pretending to be an automatic pass/fail score.
 - **Documentation.** Add a short walkthrough of one example from raw art to spec and in-place implementation, with the measured numbers visible.

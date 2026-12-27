@@ -1,6 +1,6 @@
 {
   "name": "dsh-gameartkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DeepSeek Harness Host plugin: adds the bundled /gameartkit skill for turning game-art reference screenshots and split assets into a measured, verifiable spec package and implementing it in an existing project, with optional bounded preview QA.",
   "license": "MIT",
   "type": "module",
@@ -42,7 +42,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1"
   },
   "repository": {
     "type": "git",

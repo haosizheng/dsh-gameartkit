@@ -40,7 +40,7 @@ assert.equal(pkg.exports?.['./cordis.patch.yml'], './cordis.patch.yml')
 assert.equal(pkg.exports?.['./locale/*.json'], './locale/*.json')
 assert.equal(pkg.exports?.['./icon'], './icon.svg')
 assert.equal(pkg.icon, './icon.svg')
-assert.equal(pkg.engines?.dsh, '^0.3.0-rc.4')
+assert.equal(pkg.engines?.dsh, '^0.4.0-rc.1')
 assert.match(pkg.engines?.node ?? '', />=20/)
 for (const required of ['index.js', 'cordis.patch.yml', 'icon.svg', 'locale/*.json', 'docs', 'skill']) {
   assert.ok(pkg.files?.includes(required), `package.json files must include ${required}`)

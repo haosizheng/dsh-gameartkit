@@ -58,6 +58,7 @@ test('package.json: identity, license and bundle manifest', () => {
   assert.equal(pkg.type, 'module', 'ESM entrypoint expected')
   assert.ok(typeof pkg.description === 'string' && pkg.description.length > 20)
   assert.ok(pkg.dsh && pkg.dsh.bundle && typeof pkg.dsh.bundle.patch === 'string')
+  assert.equal(pkg.engines?.dsh, '^0.4.0-rc.1', 'DSH compatibility range must track the supported release')
 
   const patchRel = pkg.dsh.bundle.patch.replace(/^\.\//, '')
   assert.ok(existsSync(join(REPO, patchRel)), `dsh.bundle.patch missing: ${patchRel}`)

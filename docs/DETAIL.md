@@ -34,12 +34,12 @@ The skill is also model-invocable (`modelInvocable: true`) when a request clearl
 
 ## Requirements and runtime
 
-- The Host plugin targets DeepSeek Harness `^0.3.0-rc.4` (declared in `engines.dsh`) and Node.js 20 or newer (declared in `engines.node`). It imports only Node.js built-in modules and has no runtime npm dependencies.
+- The Host plugin targets DeepSeek Harness `^0.4.0-rc.1` (declared in `engines.dsh`) and Node.js 20 or newer (declared in `engines.node`). It imports only Node.js built-in modules and has no runtime npm dependencies.
 - The skill scripts require Python 3.10 or newer with Pillow and numpy. They do not need Playwright.
 - Deep-mode preview QA additionally needs a local Chrome or Chromium installation. It is optional for standard mode and can fall back only as described above.
 - The plugin itself makes no network requests. The quality of a spec is limited by the supplied reference and assets: missing art, fonts, or copy are recorded as open issues, not invented.
 
-## State and limitations (v0.1.0)
+## State and limitations (v0.2.0)
 
 - Host-only bundle: it contributes one bundled skill provider (`dsh-gameartkit`) whose candidate is `gameartkit` with resource base `skill/` inside the package. There is no Client UI slot.
 - Destination art and screenshots must be ones the user is allowed to use; the skill does not add or license third-party assets.
@@ -60,4 +60,4 @@ GameArtKit 是一个仅 Host 侧的 DeepSeek Harness 插件包。它注册内置
 
 它把游戏/小游戏参考截图与用户提供的拆分素材整理成可核验的 **artkit 规格包**（`spec.json`、规范化 `assets/`、标注参考图与网格、由 `skill/scripts/artkit.py` 生成的按规格预览、README），并可在同一会话里按规格实装到现有项目。默认是**标准模式**：检查、归一化、量测、写规格、`check`、`build`、快速复查与汇报，不自动跑截图对比循环。**深度模式**需显式加 `--deep`（`/gameartkit --deep …`）或说「深度处理 / 高级深度」：在标准模式之上由 agent 依据证据进行有上限的预览 QA——使用本地 Chrome/Chromium 渲染预览、与参考图对比、读 QA 产物（`qa/rendered.png`、`qa/diff.png`、`qa/qa.json`、`qa/report.md`）、只修客观执行问题并重复检查，最多 3 轮。找不到浏览器时，仅在已有 `reference/rebuilt.png` 时可用 `--use-rebuilt` 显式降级并标为 `prebuilt-rebuilt`（不是实时渲染）；否则明确报告跳过，不会谎称已执行。找到浏览器但渲染失败是错误，不会静默降级。它不会自动改动设计判断或 `openIssues`。
 
-依赖：DSH `^0.3.0-rc.4`、Node.js 20+（Host 插件，无运行时 npm 依赖）、Python 3.10+、Pillow、numpy；深度 QA 另需本地 Chrome/Chromium。它不是自动截图生成 HTML 游戏的工具，缺失的原画、字体或文案不会凭空补出。功能图为仓库自绘合成的 paw-dice 示例（参考图 + 按规格预览）。
+依赖：DSH `^0.4.0-rc.1`、Node.js 20+（Host 插件，无运行时 npm 依赖）、Python 3.10+、Pillow、numpy；深度 QA 另需本地 Chrome/Chromium。它不是自动截图生成 HTML 游戏的工具，缺失的原画、字体或文案不会凭空补出。功能图为仓库自绘合成的 paw-dice 示例（参考图 + 按规格预览）。

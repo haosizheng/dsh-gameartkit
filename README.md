@@ -88,7 +88,7 @@ Deep mode checks the **preview** against the reference. It does not launch your 
 
 ## Requirements
 
-- A compatible DeepSeek Harness installation: the package declares `engines.dsh: ^0.3.0-rc.4` and `engines.node: >=20`. The plugin imports only Node.js built-ins and has no runtime npm dependencies. Check that the `dsh` CLI you invoke matches the runtime you will launch (`0.3.0-rc.4` or a compatible version); an older `0.2.x` `dsh` may still be first on `PATH`. CLI plugin management also requires `pnpm` on `PATH`, because `dsh plugin` forwards package operations to it.
+- A compatible DeepSeek Harness installation: the package declares `engines.dsh: ^0.4.0-rc.1` and `engines.node: >=20`. The plugin imports only Node.js built-ins and has no runtime npm dependencies. Check that the `dsh` CLI you invoke matches the runtime you will launch (`0.4.0-rc.1` or a compatible version); an older `0.3.x` `dsh` will not load this release. CLI plugin management also requires `pnpm` on `PATH`, because `dsh plugin` forwards package operations to it.
 - Python 3.10+ with **Pillow** and **numpy**: required for all `artkit.py` commands and deep QA.
 - **Chrome or Chromium**: optional, but required for live deep preview QA. `qa_preview.py` looks for `--chrome PATH`, then `$CHROME_BIN`, then `PATH` and common install locations. Playwright and Selenium are not used or required by the plugin or its QA script.
 - You must have the right to use the screenshots and art you process. Nothing is uploaded by the plugin or its scripts.
@@ -101,7 +101,7 @@ python3 -m pip install pillow numpy
 
 ## Install
 
-> **Publication status:** v0.1.0 is an initial public preview. It is **not yet published on npm** and is not listed in a DSH marketplace. Install it from your local clone or a packed tarball; do not expect `npm install dsh-gameartkit` or a marketplace button to work yet.
+> **Publication status:** v0.2.0 is published on npm as [`dsh-gameartkit`](https://www.npmjs.com/package/dsh-gameartkit). It is not listed in a DSH marketplace. Install the published package into an existing profile with `dsh plugin --profile <your-profile> add dsh-gameartkit`; local clone and packed-tarball installs remain supported.
 
 You can add GameArtKit to a DSH profile that can already run a session, or create a new web-enabled profile first. **A brand-new profile created only by `dsh plugin` contains just `dsh-base` and cannot serve a web session by itself.**
 
@@ -121,6 +121,14 @@ dsh plugin --profile <your-profile> add ./dsh-gameartkit
 
 Replace `<your-profile>` with an existing profile you already launch. You can also install the bundle through Plugin Manager in that running profile.
 
+To install the published npm release instead of a checkout, use the package name in place of the local path:
+
+```bash
+dsh plugin --profile <your-profile> add dsh-gameartkit
+```
+
+For a brand-new profile, initialize it from the `web` template as shown in section B first, then install `dsh-gameartkit` instead of the local path.
+
 ### B. Create a new web-enabled profile
 
 Initialize a new profile from DSH's shipped `web` template first. `--dump-config` prints the composed configuration and exits, so the profile is created without booting it before the plugin is installed:
@@ -131,17 +139,17 @@ dsh plugin --profile gameartkit-dev add ./dsh-gameartkit
 dsh --profile gameartkit-dev
 ```
 
-The first command creates a profile with `dsh-base` and `dsh-web-app`; the second installs GameArtKit from the checkout. The third launches the web UI using that profile; `dsh --profile gameartkit-dev --help` lists options such as `--port` and `--no-open`.
+The first command creates a profile with `dsh-base` and `dsh-web-app`; the second installs GameArtKit from the checkout (or use `dsh-gameartkit` for the npm release). The third launches the web UI using that profile; `dsh --profile gameartkit-dev --help` lists options such as `--port` and `--no-open`.
 
 > **`--from-default-profile` replaces the named profile** with a fresh copy of the shipped template. Use it only for a brand-new profile name or when you deliberately want to reset it; never run it against an existing profile whose contents you want to keep.
 
 ### Install from a packed tarball
 
-From the repository root, `npm pack` produces `dsh-gameartkit-0.1.0.tgz`. Use that path in place of `./dsh-gameartkit` in the `dsh plugin ... add` command above:
+From the repository root, `npm pack` produces `dsh-gameartkit-0.2.0.tgz`. Use that path in place of `./dsh-gameartkit` in the `dsh plugin ... add` command above:
 
 ```bash
 npm pack
-dsh plugin --profile <your-profile> add ./dsh-gameartkit-0.1.0.tgz
+dsh plugin --profile <your-profile> add ./dsh-gameartkit-0.2.0.tgz
 ```
 
 For a new profile, still initialize it from the `web` template first, then add the tarball, then launch the profile. Installation is per profile. A bundled copy of the skill lives inside the installed package, so it does not depend on a separately installed user skill.
@@ -187,7 +195,7 @@ For deep preview QA, ask explicitly — for example:
 - **Missing fonts and assets stay visible.** The synthetic example deliberately ships no font files; the preview uses system fallback fonts, so glyph shapes and metrics can differ by platform. Missing art, baked-in text, blank source plates, colour conflicts, and intentional quirks are recorded as notes or `openIssues`, not invented or silently corrected.
 - **Design decisions are not repaired automatically.** Colour choices, aspect-ratio/stretch trade-offs, likely intentional offsets, candidate art when original art is missing, copy/data choices, and existing `openIssues` go back to you even when they cause a large diff. Deep mode changes only objective execution errors whose evidence shows a transcription or setup mistake.
 - **Browser behaviour is reported honestly.** If Chrome/Chromium cannot be found or a render fails, the workflow does not fabricate a deep QA pass. With a reference-sized `reference/rebuilt.png` present (or `--use-rebuilt`), QA may write a `prebuilt-rebuilt` report that explicitly says it is not a live render and may be stale; otherwise the script exits with an error and deep QA is reported as not run. Standard mode never needs a browser.
-- **Early preview.** v0.1.0 is an initial release; expect the schema-compatible surface and docs to evolve. It is not a magic one-click reconstruction tool.
+- **Early preview.** v0.2.0 adds DeepSeek Harness 0.4 compatibility and is the first npm release; expect the schema-compatible surface and docs to evolve. It is not a magic one-click reconstruction tool.
 
 ## Development, tests, and contributing
 

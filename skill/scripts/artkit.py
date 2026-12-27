@@ -41,7 +41,7 @@ except Exception as exc:  # pragma: no cover - only on a broken install
         f'artkit 需要 Pillow 和 numpy（python3 -m pip install pillow numpy）: {exc}'
     ) from None
 
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 SCHEMA = 'artkit-spec/1'
 PALETTE = ['#FF8A7A', '#65D6CF', '#FFD166', '#8FA9FF', '#D2A1FF', '#92E6A7', '#FFB86B', '#7FE0FF']
 MAX_ANALYSIS_PIXELS = 100_000_000
